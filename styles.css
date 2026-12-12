@@ -618,3 +618,36 @@ details[open]:not([data-animating="closing"]) > summary .icon-down { transform: 
 .hero-rating .icon-star { width: 28px; height: 28px; }
 .hero-rating strong { font-size: 24px; }
 
+/* Compact header with the same branded messenger marks as booking. */
+.header-messengers { display: flex; align-items: center; gap: 4px; }
+.header-messenger { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: background .2s ease, color .2s ease; }
+.header-messenger .brand-icon { width: 22px; height: 22px; }
+.telegram-color { color: #229ed9; }
+.viber-color { color: #7360f2; }
+.header-messenger:hover { background: var(--mist); }
+.header-messenger:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (min-width: 881px) {
+ html { --header-height: 64px; }
+ .header-inner { gap: 16px; }
+}
+@media (min-width: 881px) and (max-width: 1180px) {
+ .header-phone span { display: none; }
+ .header-phone { justify-content: center; width: 36px; }
+ .header-inner { gap: 12px; }
+ .header nav { gap: 14px; }
+}
+@media (max-width: 880px) {
+ .header-inner { gap: 6px; }
+ .header-messengers { gap: 0; }
+ .header-messenger { width: 32px; height: 40px; }
+ .header-phone { width: 36px; height: 40px; min-height: 40px; }
+}
+@media (max-width: 380px) {
+ .header .brand img { width: 128px; }
+ .header .menu-toggle { width: 36px; height: 40px; }
+ .header-phone { width: 32px; }
+}
+
+.header-contacts { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 880px) { .header-contacts { gap: 4px; } }
+
