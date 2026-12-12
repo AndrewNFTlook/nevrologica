@@ -67,6 +67,7 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
 .header-inner { min-height: var(--header-height); }
 .symbols { position: absolute; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 28px; font-weight: 600; line-height: 1; letter-spacing: -.065em; }
+.brand img { display: block; width: clamp(168px, 17vw, 230px); height: auto; }
 .header nav, .socials { display: flex; align-items: center; }
 .brand svg, .header-phone svg { color: var(--blue); }
 .header nav { gap: clamp(16px, 2.3vw, 38px); }
@@ -458,4 +459,3 @@ details[open]:not([data-animating="closing"]) > summary .icon-down { transform: 
   .gift-section h2 { font-size: 30px; }
   .gift-copy .button { padding-inline: 16px; }
 }
-
