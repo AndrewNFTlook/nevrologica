@@ -107,6 +107,28 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
 #services { margin-top: clamp(54px, 5.4vw, 86px); }
 #services .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); }
+.offers-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.offers-heading .offers-eyebrow { color: #816029; font-size: 15px; margin-bottom: 12px; }
+.offers-heading > p { font-size: 15px; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.offer-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #e9dfc9; border-radius: 18px; background: #faf5e9; }
+.offer-image { position: relative; }
+.offer-image img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: center top; }
+.offer-discount { position: absolute; top: 16px; left: 16px; padding: 7px 12px; border-radius: 22px; background: #f8e6b6; color: #664b19; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.offer-body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px, 2vw, 28px); }
+.offer-body h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -.035em; }
+.offer-body p { margin-top: 10px; margin-bottom: 24px; color: var(--muted); }
+.offer-prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin-top: auto; margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+.offer-prices del { color: #74694f; font-size: 16px; text-decoration-thickness: 1px; }
+.offer-prices strong { font-size: clamp(26px, 2.5vw, 36px); font-weight: 500; letter-spacing: -.04em; }
+.offer-prices span { color: var(--muted); font-size: 14px; margin-left: auto; }
+.offer-body .button { align-self: start; padding-inline: 18px; font-size: 15px; }
+@media (max-width: 760px) {
+  .offers-heading { display: block; }
+  .offers-heading > p { margin-top: 12px; }
+  .offer-grid { grid-template-columns: 1fr; }
+  .offer-image img { aspect-ratio: 2; }
+}
 .card, .card-body { display: flex; flex-direction: column; }
 .card-body { flex: 1; }
 .service-art { display: block; overflow: hidden; border-radius: 14px; }

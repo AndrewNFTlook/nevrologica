@@ -29,6 +29,27 @@ const featured = [
   },
 ];
 
+// The regular price always comes from featured. Expired offers disappear.
+const monthlyOffers = {
+  until: '2026-12-31T23:59:59+02:00',
+  services: ['back-massage', 'full-body-massage', 'cedar-barrel'],
+  discount: 20,
+};
+const offerSection = document.querySelector('#offers');
+if (new Date() <= new Date(monthlyOffers.until)) {
+  document.querySelector('#offer-list').innerHTML = monthlyOffers.services.map(id => {
+    const service = featured.find(item => item.id === id);
+    const price = Math.round(service.price * (100 - monthlyOffers.discount) / 100);
+    return `<article class="offer-card">
+      <div class="offer-image"><img src="${service.illustration}.webp" alt="" width="600" height="400" loading="lazy"><span class="offer-discount">−${monthlyOffers.discount}%</span></div>
+      <div class="offer-body"><h3>${service.name}</h3><p>${service.summary}</p>
+        <div class="offer-prices"><del aria-label="Звичайна ціна">${service.price} грн</del><strong aria-label="Ціна зі знижкою">${price} грн</strong><span>${service.minutes} хв</span></div>
+        <button class="button primary" data-book="${service.name} — акція грудня, ${price} грн замість ${service.price} грн" aria-haspopup="dialog">Записатися зі знижкою <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></button>
+      </div></article>`;
+  }).join('');
+  offerSection.hidden = false;
+}
+
 const catalog = [
   [
     "Масаж окремих зон",
