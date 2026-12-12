@@ -330,6 +330,8 @@ dialog::backdrop { background: rgb(10 20 48 / .42); }
 #booking-service { color: var(--muted); }
 .booking-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 22px 8px; }
 .booking-options a { gap: 9px; }
+.brand-icon { display: inline-block; width: 24px; height: 24px; flex: none; fill: currentColor; stroke: none; vertical-align: middle; }
+.socials .brand-icon { width: 20px; height: 20px; margin-right: 7px; }
 .viber { background: #614691; color: white; }
 .viber:hover { background: #4d3575; }
 .booking-phone { margin-top: 7px; }
