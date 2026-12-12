@@ -612,3 +612,9 @@ details[open]:not([data-animating="closing"]) > summary .icon-down { transform: 
   .gift-copy .button { padding-inline: 16px; }
 }
 
+/* Prominent, linked Pokupon rating in the first screen. */
+.hero-rating { grid-column: 1 / -1; background: rgb(255 255 255 / .65); border: 1px solid rgb(143 170 191 / .35); gap: 9px; }
+.hero-rating .icon-star, .rating .icon-star { fill: currentColor; stroke: none; }
+.hero-rating .icon-star { width: 28px; height: 28px; }
+.hero-rating strong { font-size: 24px; }
+
