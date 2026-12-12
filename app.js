@@ -289,7 +289,7 @@ mainDirections.splice(0, mainDirections.length,
   { ...programExample, name: 'Кедрова бочка + Кокон + Масаж', label: 'SPA-комплекс', tags: ['120 хвилин', 'Для одного'], cta: 'Забронювати SPA-день', spa: true, summary: 'Фітопаросауна, обгортання, відпочинок у термококоні та масаж в одному відвідуванні.' },
   { id: 'body-massage', name: 'Антицелюлітний та лімфодренажний масаж', label: 'Два формати на вибір', illustration: 'lymphatic-detail', price: 1100, minutes: 60, tags: ['60 хвилин', '1100 грн за сеанс'], cta: 'Записатися на курс', summary: 'Пальцева робота з проблемними зонами або загальний лімфодренажний сеанс. Методика й формат узгоджуються окремо.', description: 'Антицелюлітний масаж з обгортанням і загальний лімфодренажний масаж — окремі послуги по 1100 грн за 60 хвилин. Можливість пальцевої методики без олії та кількість сеансів обговоріть з Олександром.', options: [methods[2][3], ['Лімфодренажний масаж',1100,60]] },
   { id: 'ranc', name: 'Процедура RANC', label: 'За попереднім обговоренням', illustration: 'oleksandr-consultation', price: 1200, minutes: 45, tags: ['45 хвилин'], cta: 'Поставити запитання', question: true, summary: 'Паравертебральна процедура. Показання, обмеження й можливість проведення необхідно обговорити до запису.', description: 'У прайсі послуга зазначена як паравертебральна блокада RANC. Це інвазивна процедура, що потребує попередньої оцінки показань, протипоказань і ризиків медичним фахівцем. Напишіть Олександру, щоб уточнити деталі та кваліфікацію виконавця.' },
-  { id: 'gift-certificate', name: 'Подарунковий сертифікат', label: 'Подарунок близькій людині', gift: true, illustration: 'gift-bow', tags: ['На послугу або суму'], cta: 'Оформити сертифікат', priceText: 'Суму обираєте ви', summary: 'Подаруйте час для відпочинку. Оберіть процедуру або суму та уточніть електронне чи паперове оформлення.', description: 'Напишіть Олександру, щоб обрати послугу або суму сертифіката й уточнити доступний формат оформлення та спосіб отримання.' }
+  { id: 'gift-certificate', name: 'Подарунковий сертифікат', label: 'Подарунок близькій людині', gift: true, illustration: 'gift-certificate-illustration', tags: ['На послугу або суму'], cta: 'Оформити сертифікат', priceText: 'Суму обираєте ви', summary: 'Подаруйте час для відпочинку. Оберіть процедуру або суму та уточніть електронне чи паперове оформлення.', description: 'Напишіть Олександру, щоб обрати послугу або суму сертифіката й уточнити доступний формат оформлення та спосіб отримання.' }
 );
 function bookingAttrs(service) { return service.gift ? 'data-gift' : service.spa ? 'data-spa' : service.question ? 'data-question' : ''; }
 function priceLabel(service) {
@@ -317,7 +317,6 @@ function serviceUrl(id) {
 }
 
 function picture(service, lazy = false) {
-  if (service.gift) return '<div class="certificate-art"><span>NEVROLOGICA</span><img src="gift-bow.svg" alt="" width="72" height="72"><strong>Подарунковий<br>сертифікат</strong></div>';
   return `<img class="service-photo" src="${service.illustration}.${service.extension || 'webp'}"
     alt="" width="600" height="400"${lazy ? ' loading="lazy"' : ''}>`;
 }
