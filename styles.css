@@ -167,6 +167,28 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
 .intro { max-width: 46ch; margin-top: 24px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 36px); margin-top: 32px; }
 .hero-actions .button { min-height: 56px; }
+.hero-trust { display: flex; flex-wrap: wrap; gap: 9px 16px; margin-top: 20px; max-width: 50ch; font-size: 13px; color: var(--muted); }
+.hero-trust a { display: inline-flex; gap: 6px; align-items: center; color: var(--blue); }
+.hero-trust span { border-left: 1px solid #9eb6c7; padding-left: 12px; }
+.hero-actions { flex-wrap: wrap; }
+.hero-copy { max-width: 58%; }
+.education-facts { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 24px; }
+.education-facts p { color: var(--muted); margin-top: 8px; }
+.certificate-art { height: 100%; min-height: 220px; padding: 28px 20px; background: #dbeaf2; color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.certificate-art span { font-size: 12px; font-weight: 600; }
+.certificate-art img { width: 60px; height: 60px; align-self: end; }
+.certificate-art strong { font-size: 25px; font-weight: 500; letter-spacing: -.035em; }
+.direction-body .price strong { white-space: normal; }
+.mobile-book { display: none; }
+@media (max-width: 760px) {
+ .hero-copy { max-width: none; }
+ .mobile-book { display: flex; position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 16px; right: 16px; z-index: 5; width: calc(100% - 32px); padding-inline: 12px; font-size: 15px; box-shadow: 0 5px 24px rgb(19 38 55 / .18); }
+ body:has(dialog[open]) .mobile-book { display: none; }
+ footer { padding-bottom: 88px; }
+ .hero-trust { font-size: 12px; gap: 8px; }
+ .hero-trust span { padding-left: 8px; }
+ .direction-body h3 { overflow-wrap: anywhere; }
+}
 .service-jump { color: var(--ink); }
 .hero-photo { position: absolute; bottom: 0; right: 0; width: 47%; height: 100%; pointer-events: none; }
 .hero-photo img { position: absolute; bottom: -12%; right: -2%; height: 106%; width: auto; max-width: none; }

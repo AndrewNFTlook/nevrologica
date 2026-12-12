@@ -282,7 +282,18 @@ const mainDirections = [
     options: [barrel, ...spa[2]], group: true,
   },
 ];
+const previousDirections = [...mainDirections];
+mainDirections.splice(0, mainDirections.length,
+  { ...featured[0], name: 'Оздоровчий масаж спини та шиї', label: 'Масаж від реабілітолога', tags: ['40 хвилин'], cta: 'Записатися на масаж', description: 'Робота з м’язами спини, шиї та плечового поясу. Інтенсивність і ділянки уваги узгодьте з реабілітологом перед сеансом.', summary: 'Робота з напруженими м’язами спини й шиї. Інтенсивність підбирається індивідуально.' },
+  { ...previousDirections[1], name: 'Остеопатичний масаж', cta: 'Обговорити сеанс', summary: 'М’які мануальні та масажні техніки, суглобова гімнастика й робота з кількома ділянками тіла.' },
+  { ...programExample, name: 'Кедрова бочка + Кокон + Масаж', label: 'SPA-комплекс', tags: ['120 хвилин', 'Для одного'], cta: 'Забронювати SPA-день', spa: true, summary: 'Фітопаросауна, обгортання, відпочинок у термококоні та масаж в одному відвідуванні.' },
+  { id: 'body-massage', name: 'Антицелюлітний та лімфодренажний масаж', label: 'Два формати на вибір', illustration: 'lymphatic-detail', price: 1100, minutes: 60, tags: ['60 хвилин', '1100 грн за сеанс'], cta: 'Записатися на курс', summary: 'Пальцева робота з проблемними зонами або загальний лімфодренажний сеанс. Методика й формат узгоджуються окремо.', description: 'Антицелюлітний масаж з обгортанням і загальний лімфодренажний масаж — окремі послуги по 1100 грн за 60 хвилин. Можливість пальцевої методики без олії та кількість сеансів обговоріть з Олександром.', options: [methods[2][3], ['Лімфодренажний масаж',1100,60]] },
+  { id: 'ranc', name: 'Процедура RANC', label: 'За попереднім обговоренням', illustration: 'oleksandr-consultation', price: 1200, minutes: 45, tags: ['45 хвилин'], cta: 'Поставити запитання', question: true, summary: 'Паравертебральна процедура. Показання, обмеження й можливість проведення необхідно обговорити до запису.', description: 'У прайсі послуга зазначена як паравертебральна блокада RANC. Це інвазивна процедура, що потребує попередньої оцінки показань, протипоказань і ризиків медичним фахівцем. Напишіть Олександру, щоб уточнити деталі та кваліфікацію виконавця.' },
+  { id: 'gift-certificate', name: 'Подарунковий сертифікат', label: 'Подарунок близькій людині', gift: true, illustration: 'gift-bow', tags: ['На послугу або суму'], cta: 'Оформити сертифікат', priceText: 'Суму обираєте ви', summary: 'Подаруйте час для відпочинку. Оберіть процедуру або суму та уточніть електронне чи паперове оформлення.', description: 'Напишіть Олександру, щоб обрати послугу або суму сертифіката й уточнити доступний формат оформлення та спосіб отримання.' }
+);
+function bookingAttrs(service) { return service.gift ? 'data-gift' : service.spa ? 'data-spa' : service.question ? 'data-question' : ''; }
 function priceLabel(service) {
+  if (service.priceText) return service.priceText;
   return `${service.from ? 'від ' : ''}${service.price}${service.priceTo ? '–' + service.priceTo : ''} грн`;
 }
 const count = directions.reduce((total, [, , rows]) => total + rows.length, 0);
@@ -306,6 +317,7 @@ function serviceUrl(id) {
 }
 
 function picture(service, lazy = false) {
+  if (service.gift) return '<div class="certificate-art"><span>NEVROLOGICA</span><img src="gift-bow.svg" alt="" width="72" height="72"><strong>Подарунковий<br>сертифікат</strong></div>';
   return `<img class="service-photo" src="${service.illustration}.${service.extension || 'webp'}"
     alt="" width="600" height="400"${lazy ? ' loading="lazy"' : ''}>`;
 }
@@ -321,7 +333,7 @@ gallery.innerHTML = mainDirections.map(service => `
       <div class="price"><strong>${priceLabel(service)}</strong></div>
       <div class="direction-actions">
         <a class="text-link" data-service="${service.id}" href="?service=${service.id}" aria-label="Детальніше — ${service.name}">Детальніше <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#arrow"/></svg></a>
-        <button class="button primary" data-book="${service.bookingName || service.name}" aria-label="Записатися — ${service.name}">Записатися</button>
+        <button class="button primary" data-book="${service.bookingName || service.name}" ${bookingAttrs(service)} aria-label="Записатися — ${service.name}">${service.cta || 'Записатися'}</button>
       </div>
     </div>
   </article>`).join('');
@@ -370,7 +382,7 @@ document.querySelectorAll('details').forEach(animateDisclosure);
 
 function showService() {
   const id = new URL(location.href).searchParams.get('service');
-  const service = [...mainDirections, programExample, ...featured].find(item => item.id === id);
+  const service = [...mainDirections, ...previousDirections, programExample, ...featured].find(item => item.id === id);
   if (!service) {
     if (panel.open) {
       panel.close();
@@ -392,7 +404,7 @@ function showService() {
       ${service.options ? `<ul class="direction-options">${service.options.map(([name, price, minutes, note]) => `
         <li><div><h3>${name}</h3>${minutes ? `<span>${minutes} хв</span>` : ''}${note ? `<p>${note}</p>` : ''}</div>
           <div class="direction-option-action"><strong>${price} грн</strong><button class="text-link" data-book="${name}">Записатися</button></div></li>`).join('')}</ul>` : ''}
-      <button class="button primary" data-book="${service.bookingName || service.name}">${service.group ? 'Обговорити варіанти' : 'Записатися'}</button>`;
+      <button class="button primary" data-book="${service.bookingName || service.name}" ${bookingAttrs(service)}>${service.group ? 'Обговорити варіанти' : 'Записатися'}</button>`;
     panel.scrollTop = 0;
     currentService = service.id;
   }
@@ -419,9 +431,11 @@ function openBooking(button) {
   selected.textContent = name || 'Оберіть, де написати Олександру.';
   selected.hidden = !selected.textContent;
   let draft = 'Вітаю, Олександре! Хочу записатися в Nevrologica. Коли у вас є вільний час?';
-  if (isGift) draft = 'Вітаю, Олександре! Хочу подарувати візит до Nevrologica. Які є варіанти та як отримати сертифікат?';
+  if (isGift) draft = 'Доброго дня, Олександре! Хочу оформити подарунковий сертифікат. Підкажіть варіанти.';
   else if (isProgram) draft = 'Вітаю, Олександре! Хочу підібрати програму відновлення. Чи можемо обговорити процедури, тривалість і вартість?';
-  else if (isVisit) draft = 'Вітаю, Олександре! Планую перший візит до Nevrologica. Допоможете обрати, з чого почати?';
+  else if (isVisit) draft = 'Доброго дня, Олександре! Хочу записатися на оздоровчий масаж. Підкажіть, які є вільні віконця на найближчі дні?';
+  else if (button.hasAttribute('data-spa')) draft = 'Доброго дня! Мене цікавить комплекс «Кедрова бочка + Масаж». Підберіть, будь ласка, зручний час.';
+  else if (button.hasAttribute('data-question')) draft = 'Доброго дня, Олександре! Хочу поставити запитання про процедуру RANC, її показання, ризики та кваліфікацію виконавця.';
   else if (name) draft = `Вітаю! Хочу записатися на послугу «${name}». Підкажіть, будь ласка, коли є вільний час?`;
   booking.querySelector('#telegram').href = `https://t.me/+380675888896?text=${encodeURIComponent(draft)}`;
   booking.showModal();
@@ -514,29 +528,6 @@ function setupSlider(section) {
   updateControls();
 }
 document.querySelectorAll('[data-slider]').forEach(setupSlider);
-
-const diplomaButton = document.querySelector('#diploma .open-photo');
-const diplomaViewer = document.querySelector('#diploma-viewer');
-const diplomaZoom = diplomaViewer.querySelector('.diploma-zoom');
-const diplomaScroll = diplomaViewer.querySelector('.diploma-scroll');
-diplomaButton.addEventListener('click', () => {
-  if (!diplomaZoom.firstChild) diplomaZoom.append(diplomaButton.querySelector('img').cloneNode());
-  diplomaZoom.setAttribute('aria-pressed', 'false');
-  diplomaViewer.showModal();
-  diplomaScroll.scrollTo(0, 0);
-});
-diplomaZoom.addEventListener('click', () => {
-  const enlarge = diplomaZoom.getAttribute('aria-pressed') === 'false';
-  diplomaZoom.setAttribute('aria-pressed', String(enlarge));
-  diplomaScroll.scrollTo(
-    (diplomaScroll.scrollWidth - diplomaScroll.clientWidth) / 2,
-    (diplomaScroll.scrollHeight - diplomaScroll.clientHeight) / 2
-  );
-});
-diplomaViewer.querySelector('.close').addEventListener('click', () => diplomaViewer.close());
-diplomaViewer.addEventListener('click', event => {
-  if (event.target === diplomaViewer) diplomaViewer.close();
-});
 
 const viewer = document.querySelector('#photo-viewer');
 const photoButtons = [...document.querySelectorAll('#gallery-track .open-photo')];
