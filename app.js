@@ -416,7 +416,7 @@ membershipList.innerHTML = memberships.map(course => `
       </label>`).join('')}
     </fieldset>
     <div class="membership-total" aria-live="polite" aria-atomic="true"></div>
-    <a class="button primary membership-book" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true" width="24" height="24"><use href="#telegram-mark"/></svg>Забронювати абонемент</a>
+    <button type="button" class="button primary membership-book" data-book data-membership aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="24" height="24"><use href="#telegram-mark"/></svg><span>Забронювати абонемент</span><svg class="brand-icon" aria-hidden="true" width="24" height="24"><use href="#viber-mark"/></svg></button>
   </article>`).join('');
 
 function updateMembership(card, course) {
@@ -428,7 +428,8 @@ function updateMembership(card, course) {
     <span class="membership-saving">Економія ${membershipMoney(regularPrice - selected.price)}</span>`;
   const bookingLink = card.querySelector('.membership-book');
   const text = `Доброго дня, Олександре! Хочу забронювати абонемент на ${course.name}, ${selected.sessions} сеансів. Підкажіть деталі.`;
-  bookingLink.href = `https://t.me/+380675888896?text=${encodeURIComponent(text)}`;
+  bookingLink.dataset.book = `${course.name}, ${selected.sessions} сеансів`;
+  bookingLink.dataset.draft = text;
   bookingLink.setAttribute('aria-label', `Забронювати абонемент — ${course.name}, ${selected.sessions} сеансів`);
 }
 memberships.forEach(course => {
@@ -512,19 +513,24 @@ function openBooking(button) {
   const isGift = button.hasAttribute('data-gift');
   const isProgram = button.hasAttribute('data-program');
   const isVisit = button.hasAttribute('data-visit');
+  const isMembership = button.hasAttribute('data-membership');
   booking.querySelector('#booking-title').textContent = isGift ? 'Подарунковий сертифікат'
+    : isMembership ? 'Забронювати абонемент'
     : isProgram ? 'Обговорити програму' : isVisit ? 'Обговорити візит' : 'Запишіться в Telegram або Viber';
   const selected = booking.querySelector('#booking-service');
   selected.textContent = name || 'Оберіть, де написати Олександру.';
   selected.hidden = !selected.textContent;
-  let draft = 'Вітаю, Олександре! Хочу записатися в Nevrologica. Коли у вас є вільний час?';
+  let draft = 'Доброго дня, Олександре! Хочу записатися на оздоровчий масаж. Підкажіть, які є вільні віконця на найближчі дні?';
   if (isGift) draft = 'Доброго дня, Олександре! Хочу оформити подарунковий сертифікат. Підкажіть варіанти.';
   else if (isProgram) draft = 'Вітаю, Олександре! Хочу підібрати програму відновлення. Чи можемо обговорити процедури, тривалість і вартість?';
   else if (isVisit) draft = 'Доброго дня, Олександре! Хочу записатися на оздоровчий масаж. Підкажіть, які є вільні віконця на найближчі дні?';
   else if (button.hasAttribute('data-spa')) draft = 'Доброго дня! Мене цікавить комплекс «Кедрова бочка + Масаж». Підберіть, будь ласка, зручний час.';
   else if (button.hasAttribute('data-question')) draft = 'Доброго дня, Олександре! Хочу поставити запитання про процедуру RANC, її показання, ризики та кваліфікацію виконавця.';
   else if (name) draft = `Вітаю! Хочу записатися на послугу «${name}». Підкажіть, будь ласка, коли є вільний час?`;
+  if (button.dataset.draft) draft = button.dataset.draft;
+  booking.querySelector('#booking-draft').textContent = draft;
   booking.querySelector('#telegram').href = `https://t.me/+380675888896?text=${encodeURIComponent(draft)}`;
+  booking.querySelector('.viber').href = `viber://forward?text=${encodeURIComponent(draft)}`;
   booking.showModal();
 }
 
@@ -538,6 +544,7 @@ document.addEventListener('click', event => {
     history.pushState({fromServiceList: id}, '', serviceUrl(id));
     showService();
   } else if (book) {
+    event.preventDefault();
     openBooking(book);
   }
 });
