@@ -66,7 +66,7 @@ const catalog = [
         25
       ],
       [
-        "Масаж рук і ніг",
+        "Масаж рук або ніг",
         500,
         25
       ],
@@ -231,13 +231,35 @@ const catalog = [
 const [zones, methods, spa, physio, consultations] = catalog;
 const featuredRow = ({ name, price, minutes }) => [name, price, minutes];
 const [back, body, lymph, barrel] = featured.map(featuredRow);
+const findPriceRow = (group, title) => group[2].find(([name]) => name === title);
+const extraMassageRows = [
+  findPriceRow(methods, 'Міофасціальний масаж'),
+  findPriceRow(methods, 'Антицелюлітний масаж з обгортанням'),
+];
 const directions = [
-  ['Масаж спини й тіла', 'oleksandr-back-massage', [back, body, lymph, ...methods[2].slice(1)]],
-  zones,
-  ['Остеопатичний масаж', 'oleksandr-osteopathic-session', [methods[2][0]]],
-  ['Кедрова фітобочка та SPA', spa[1], [barrel, ...spa[2]]],
-  physio,
-  consultations,
+  ['Масаж і мануальна реабілітація', 'oleksandr-osteopathic-session', [
+    back,
+    methods[2][0],
+    findPriceRow(methods, 'Комплексний масаж спини'),
+    body,
+    lymph,
+    findPriceRow(methods, 'Медовий масаж'),
+    findPriceRow(methods, 'Ударно-динамічний масаж'),
+    ...zones[2],
+    ...extraMassageRows,
+  ]],
+  ['SPA-програми та кедрова бочка', spa[1], [barrel, ...spa[2]]],
+  ['Спеціалізовані процедури й консультації', 'physiotherapy-session', [
+    findPriceRow(consultations, 'Паравертебральна блокада RANC'),
+    findPriceRow(consultations, 'Консультація реабілітолога'),
+    findPriceRow(consultations, 'Консультація невропатолога'),
+    findPriceRow(consultations, 'Виїзд додому в межах міста'),
+    findPriceRow(consultations, 'Сеанс гірудотерапії'),
+    findPriceRow(consultations, 'Сеанс апітерапії'),
+    findPriceRow(methods, 'Стоун-терапія спини'),
+    findPriceRow(consultations, 'Голкорефлексотерапія'),
+    ...physio[2],
+  ]],
 ];
 const [spaName, spaPrice, spaMinutes, spaDetails] = spa[2].find(([name]) => name === 'Фітожар + масаж для одного');
 const programExample = {
