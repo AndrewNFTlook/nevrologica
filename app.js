@@ -41,7 +41,7 @@ if (new Date() <= new Date(monthlyOffers.until)) {
     const service = featured.find(item => item.id === id);
     const price = Math.round(service.price * (100 - monthlyOffers.discount) / 100);
     return `<article class="offer-card">
-      <div class="offer-image"><img src="${service.illustration}.webp" alt="" width="600" height="400" loading="lazy"><span class="offer-discount">−${monthlyOffers.discount}%</span></div>
+      <div class="offer-image"><img src="${service.illustration}.${service.extension || 'webp'}" alt="" width="600" height="400" loading="lazy"><span class="offer-discount">−${monthlyOffers.discount}%</span></div>
       <div class="offer-body"><h3>${service.name}</h3><p>${service.summary}</p>
         <div class="offer-prices"><del aria-label="Звичайна ціна">${service.price} грн</del><strong aria-label="Ціна зі знижкою">${price} грн</strong><span>${service.minutes} хв</span></div>
         <button class="button primary" data-book="${service.name} — акція грудня, ${price} грн замість ${service.price} грн" aria-haspopup="dialog">Записатися зі знижкою <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></button>
@@ -227,6 +227,67 @@ const catalog = [
   ]
 ];
 
+// Include the four featured sessions in the price list without duplicating prices.
+const [zones, methods, spa, physio, consultations] = catalog;
+const featuredRow = ({ name, price, minutes }) => [name, price, minutes];
+const [back, body, lymph, barrel] = featured.map(featuredRow);
+const directions = [
+  ['Масаж спини й тіла', 'oleksandr-back-massage', [back, body, lymph, ...methods[2].slice(1)]],
+  zones,
+  ['Остеопатичний масаж', methods[1], [methods[2][0]]],
+  ['Кедрова фітобочка та SPA', spa[1], [barrel, ...spa[2]]],
+  physio,
+  consultations,
+];
+const [spaName, spaPrice, spaMinutes, spaDetails] = spa[2].find(([name]) => name === 'Фітожар + масаж для одного');
+const programExample = {
+  id: 'fitozhar-massage', name: spaName, price: spaPrice, minutes: spaMinutes,
+  illustration: spa[1], description: spaDetails,
+};
+const [osteoName, osteoPrice, osteoMinutes] = methods[2][0];
+const [acupunctureName, acupuncturePrice] = consultations[2].find(([title]) => title === 'Голкорефлексотерапія');
+const mainDirections = [
+  {
+    id: 'physiotherapy', name: 'Фізіотерапія', label: 'Апаратні процедури',
+    illustration: 'physiotherapy', extension: 'svg',
+    summary: 'Електрофорез, магнітотерапія, УВЧ та інші апаратні процедури.',
+    tags: ['6 видів процедур', 'Окремі сеанси'],
+    price: Math.min(...physio[2].map(([, price]) => price)),
+    priceTo: Math.max(...physio[2].map(([, price]) => price)),
+    description: 'Оберіть потрібну процедуру разом з Олександром. Перед записом обговоріть можливість її проведення, тривалість і підготовку. Усі варіанти та їхні ціни наведено нижче.',
+    options: physio[2], group: true,
+  },
+  {
+    id: 'osteopathic-massage', name: 'Остеопатичні практики', label: 'Робота з тілом',
+    bookingName: osteoName, price: osteoPrice, minutes: osteoMinutes,
+    illustration: 'oleksandr-targeted-massage',
+    summary: 'Суглобова гімнастика та робота зі спиною, шиєю, грудним відділом і животом.',
+    tags: ['Кілька ділянок за сеанс', '120 хвилин'],
+    description: 'У прайсі цей сеанс має назву «Новий американський остеопатичний масаж». Він включає пасивну суглобову гімнастику, масаж спини, шиї, грудного відділу та живота. Яким ділянкам приділити увагу, обговоріть з Олександром перед сеансом.',
+  },
+  {
+    id: 'acupuncture', name: acupunctureName, displayName: 'Голко&shy;рефлексо&shy;терапія', label: 'Окремий напрям практики',
+    price: acupuncturePrice, illustration: 'acupuncture', extension: 'svg',
+    summary: 'Процедура з використанням тонких голок. Формат сеансу обговорюється до запису.',
+    tags: ['Індивідуальний сеанс'],
+    description: 'Для запису на голкорефлексотерапію спочатку зв’яжіться з Олександром. Обговоріть свій запит, можливість проведення процедури, її тривалість та підготовку.',
+  },
+  {
+    id: 'cedar-spa', name: 'Фітобочка та SPA-програми', label: 'Комплексні візити',
+    price: Math.min(barrel[1], ...spa[2].map(([, price]) => price)), from: true,
+    illustration: 'spa-programs',
+    summary: 'Кедрова фітобочка, обгортання, відпочинок у термококоні та поєднання тілесних практик.',
+    tags: ['Для одного або двох', 'Програми до 3,5 години'],
+    description: 'Оберіть окреме відвідування кедрової бочки або готову SPA-програму. У різних форматах поєднуються фітопаросауна, скраб, обгортання, відпочинок, масаж та остеопатичні техніки. Нижче наведені всі варіанти з прайсу.',
+    options: [barrel, ...spa[2]], group: true,
+  },
+];
+function priceLabel(service) {
+  return `${service.from ? 'від ' : ''}${service.price}${service.priceTo ? '–' + service.priceTo : ''} грн`;
+}
+const count = directions.reduce((total, [, , rows]) => total + rows.length, 0);
+document.querySelector('#service-count').textContent = `${count} послуги за напрямами. Відкрийте розділ, щоб переглянути ціни й тривалість.`;
+
 const panel = document.querySelector('#service-panel');
 const booking = document.querySelector('#booking');
 const gallery = document.querySelector('#featured');
@@ -245,27 +306,29 @@ function serviceUrl(id) {
 }
 
 function picture(service, lazy = false) {
-  return `<img class="service-photo" src="${service.illustration}.webp"
+  return `<img class="service-photo" src="${service.illustration}.${service.extension || 'webp'}"
     alt="" width="600" height="400"${lazy ? ' loading="lazy"' : ''}>`;
 }
 
-gallery.innerHTML = featured.map(service => `
-  <article class="card">
-    <a class="service-art" data-service="${service.id}" href="?service=${service.id}" aria-label="Про послугу — ${service.name}">${picture(service, true)}</a>
-    <div class="card-body">
-      <h3>${service.name}</h3>
+gallery.innerHTML = mainDirections.map(service => `
+  <article class="direction-card">
+    <a class="direction-art" data-service="${service.id}" href="?service=${service.id}" aria-label="Про напрям — ${service.name}">${picture(service, true)}</a>
+    <div class="direction-body">
+      <p class="direction-label">${service.label}</p>
+      <h3>${service.displayName || service.name}</h3>
       <p>${service.summary}</p>
-      <div class="price"><strong>${service.price} грн</strong><span>${service.minutes} хв</span></div>
-      <div class="card-actions">
-        <button class="button primary" data-book="${service.name}" aria-label="Записатися — ${service.name}">Записатися</button>
-        <a class="text-link" data-service="${service.id}" href="?service=${service.id}" aria-label="Детальніше — ${service.name}">Детальніше</a>
+      <ul class="direction-tags">${service.tags.map(tag => `<li>${tag}</li>`).join('')}</ul>
+      <div class="price"><strong>${priceLabel(service)}</strong></div>
+      <div class="direction-actions">
+        <a class="text-link" data-service="${service.id}" href="?service=${service.id}" aria-label="Детальніше — ${service.name}">Детальніше <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#arrow"/></svg></a>
+        <button class="button primary" data-book="${service.bookingName || service.name}" aria-label="Записатися — ${service.name}">Записатися</button>
       </div>
     </div>
   </article>`).join('');
 
-document.querySelector('#catalog-list').innerHTML = catalog.map(([name, illustration, services]) => `
+document.querySelector('#catalog-list').innerHTML = directions.map(([name, illustration, services]) => `
   <details>
-    <summary><img src="${illustration}.webp" alt="" width="168" height="168" loading="lazy"><span>${name}</span><svg class="icon icon-down" aria-hidden="true" width="20" height="20"><use href="#down"/></svg></summary>
+    <summary><img src="${illustration}.webp" alt="" width="168" height="168" loading="lazy"><span>${name}<small>від ${Math.min(...services.map(([, price]) => price))} грн</small></span><svg class="icon icon-down" aria-hidden="true" width="20" height="20"><use href="#down"/></svg></summary>
     <ul class="catalog-rows">${services.map(([title, price, minutes, note]) => `
       <li><span>${title}${minutes ? `<small>${minutes} хв</small>` : ''}${note ? `<small>${note}</small>` : ''}</span>
         <span>${price ? `${price} грн` : 'Уточнити'}</span>
@@ -307,7 +370,7 @@ document.querySelectorAll('details').forEach(animateDisclosure);
 
 function showService() {
   const id = new URL(location.href).searchParams.get('service');
-  const service = featured.find(item => item.id === id);
+  const service = [...mainDirections, programExample, ...featured].find(item => item.id === id);
   if (!service) {
     if (panel.open) {
       panel.close();
@@ -324,10 +387,12 @@ function showService() {
     panel.querySelector('.drawer-content').innerHTML = `
       <h2 id="detail-title">${service.name}</h2>
       ${picture(service)}
-      <div class="price"><strong>${service.price} грн</strong><span>${service.minutes} хв</span></div>
-      <p class="price-note">Вартість за прайсом. Час візиту узгодьте під час запису.</p>
+      <div class="price"><strong>${priceLabel(service)}</strong>${service.minutes ? `<span>${service.minutes} хв</span>` : ''}</div>
       <p>${service.description}</p>
-      <button class="button primary" data-book="${service.name}">Записатися</button>`;
+      ${service.options ? `<ul class="direction-options">${service.options.map(([name, price, minutes, note]) => `
+        <li><div><h3>${name}</h3>${minutes ? `<span>${minutes} хв</span>` : ''}${note ? `<p>${note}</p>` : ''}</div>
+          <div class="direction-option-action"><strong>${price} грн</strong><button class="text-link" data-book="${name}">Записатися</button></div></li>`).join('')}</ul>` : ''}
+      <button class="button primary" data-book="${service.bookingName || service.name}">${service.group ? 'Обговорити варіанти' : 'Записатися'}</button>`;
     panel.scrollTop = 0;
     currentService = service.id;
   }
@@ -346,14 +411,18 @@ function closeService() {
 function openBooking(button) {
   const name = button.dataset.book;
   const isGift = button.hasAttribute('data-gift');
-  booking.querySelector('#booking-title').textContent = isGift ? 'Подарунковий сертифікат' : 'Запишіться в Telegram або Viber';
+  const isProgram = button.hasAttribute('data-program');
+  const isVisit = button.hasAttribute('data-visit');
+  booking.querySelector('#booking-title').textContent = isGift ? 'Подарунковий сертифікат'
+    : isProgram ? 'Обговорити програму' : isVisit ? 'Обговорити візит' : 'Запишіться в Telegram або Viber';
   const selected = booking.querySelector('#booking-service');
-  selected.textContent = isGift ? 'Оберіть, де написати Олександру про подарунок.' : name;
+  selected.textContent = name || 'Оберіть, де написати Олександру.';
   selected.hidden = !selected.textContent;
-  const subject = name ? `на послугу «${name}»` : 'на масаж';
-  const draft = isGift
-    ? 'Вітаю! Хочу подарувати сертифікат на масаж. Підкажіть, будь ласка, скільки він коштує і як його отримати?'
-    : `Вітаю! Хочу записатися ${subject}. Підкажіть, будь ласка, коли є вільний час?`;
+  let draft = 'Вітаю, Олександре! Хочу записатися в Nevrologica. Коли у вас є вільний час?';
+  if (isGift) draft = 'Вітаю, Олександре! Хочу подарувати візит до Nevrologica. Які є варіанти та як отримати сертифікат?';
+  else if (isProgram) draft = 'Вітаю, Олександре! Хочу підібрати програму відновлення. Чи можемо обговорити процедури, тривалість і вартість?';
+  else if (isVisit) draft = 'Вітаю, Олександре! Планую перший візит до Nevrologica. Допоможете обрати, з чого почати?';
+  else if (name) draft = `Вітаю! Хочу записатися на послугу «${name}». Підкажіть, будь ласка, коли є вільний час?`;
   booking.querySelector('#telegram').href = `https://t.me/+380675888896?text=${encodeURIComponent(draft)}`;
   booking.showModal();
 }
@@ -594,3 +663,4 @@ async function loadPokuponReviews() {
 }
 
 loadPokuponReviews();
+

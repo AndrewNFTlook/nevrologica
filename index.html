@@ -3,15 +3,15 @@
 <head><meta name="robots" content="noindex, nofollow, noarchive">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Масаж у Миколаєві — Nevrologica</title>
-  <meta name="description" content="Кабінет масажу Nevrologica у Миколаєві. Олександр Лобаченков, масажист і реабілітолог. Вул. Велика Морська, 49. Запис у Telegram або Viber.">
-  <meta property="og:title" content="Масаж у Миколаєві — Nevrologica">
-  <meta property="og:description" content="Масаж спини, загальний і лімфодренажний масаж та кедрова бочка. Запис у Telegram або Viber.">
+  <title>Nevrologica — фізіотерапія та програми відновлення у Миколаєві</title>
+  <meta name="description" content="Практика Олександра Лобаченкова у Миколаєві. Фізіотерапія, остеопатичні практики, голкорефлексотерапія, масаж та кедрова фітобочка. Вул. Велика Морська, 49.">
+  <meta property="og:title" content="Nevrologica — фізіотерапія та програми відновлення у Миколаєві">
+  <meta property="og:description" content="Фізіотерапія, тілесні практики та SPA-програми. Обговоріть свій запит і формат візиту з Олександром Лобаченковим.">
   <meta property="og:image" content="https://andrewnftlook.github.io/nevrologica/oleksandr.webp">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="mark.svg?v=original" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=logo-202612">
-  <script src="app.js?v=offers-202612" defer></script>
+  <link rel="stylesheet" href="styles.css?v=directions-2">
+  <script src="app.js?v=directions-2" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
@@ -38,7 +38,7 @@
       <a class="brand" href="#main" aria-label="Nevrologica — головна"><img src="nevrologica-logo.svg" alt="NEVROLOGICA" width="320" height="56"></a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Відкрити меню"><svg class="icon icon-menu" aria-hidden="true" width="20" height="20"><use href="#menu"/></svg><svg class="icon icon-close" aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button>
       <nav id="site-nav" aria-label="Головна навігація">
-        <a href="#services">Послуги й ціни</a><a href="#about">Про фахівця</a><a href="#reviews">Відгуки</a><a href="#gift">Сертифікат</a><a href="#contacts">Контакти</a>
+        <a href="#program">Напрями</a><a href="#more">Послуги й ціни</a><a href="#about">Про фахівця</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
       </nav>
       <a class="header-phone" href="tel:+380675888896" aria-label="Зателефонувати Олександру +380 67 588 88 96" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" width="19" height="19"><use href="#phone"/></svg><span>+380 67 588 88 96</span></a>
     </div>
@@ -48,16 +48,17 @@
     <section class="sky-frame" aria-labelledby="hero-title">
       <div class="hero wrap">
         <div class="hero-copy">
+          <p class="practice-name">Авторська практика Олександра Лобаченкова</p>
+          <h1 id="hero-title">Комплексні програми <span>відновлення</span></h1>
+          <p class="intro">Фізіотерапія, остеопатичні практики, голкорефлексотерапія та SPA. Обговоріть свій запит з Олександром, щоб обрати процедуру або поєднання практик.</p>
+          <div class="hero-actions">
+            <button class="button primary" data-book data-visit>Обговорити візит <svg class="icon" aria-hidden="true" width="21" height="21"><use href="#arrow"/></svg></button>
+            <a class="text-link service-jump" href="#program">Напрями практики <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#down"/></svg></a>
+          </div>
           <a class="location" href="#contacts">
             <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
             Миколаїв, вул. Велика Морська, 49
           </a>
-          <h1 id="hero-title">Оздоровчий масаж <span>у Миколаєві</span></h1>
-          <p class="intro">Відчуваєте напруження в спині, шиї чи плечах? Олександр Лобаченков, реабілітолог із понад 20 роками практики, допоможе обрати масаж.</p>
-          <div class="hero-actions">
-            <button class="button primary" data-book>Записатися <svg class="icon" aria-hidden="true" width="21" height="21"><use href="#arrow"/></svg></button>
-            <a class="text-link service-jump" href="#services">Послуги й ціни <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#down"/></svg></a>
-          </div>
         </div>
         <figure class="hero-photo">
           <img src="oleksandr-cutout.png" alt="Олександр Лобаченков" width="1280" height="1229" fetchpriority="high">
@@ -73,19 +74,23 @@
       <div class="offer-grid" id="offer-list"></div>
     </section>
 
-    <section class="wrap section" id="services" aria-labelledby="services-title">
-      <div class="section-heading">
-        <h2 id="services-title">Послуги й ціни</h2>
-        <p>Ціни за прайсом. Вартість указано в гривнях.</p>
+    <section class="wrap section practice" id="program" aria-labelledby="program-title">
+      <div class="practice-heading">
+        <div><p class="role">Напрями Nevrologica</p><h2 id="program-title">Фізіотерапія,<br>тілесні практики та SPA</h2></div>
+        <p>Апаратні процедури, робота з тілом і комплексні програми в одному кабінеті. Формат, тривалість і поєднання практик обговоріть з Олександром до візиту.</p>
       </div>
-      <div id="featured" class="cards"></div>
+      <div id="services" class="main-directions"><div id="featured" class="direction-grid"></div></div>
+      <div class="practice-choice">
+        <div><h3>З чого почати?</h3><p>Опишіть свій запит. Олександр пояснить доступні варіанти, тривалість і вартість.</p></div>
+        <button class="button primary" data-book data-program>Обговорити програму <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></button>
+      </div>
     </section>
 
     <section class="wrap section catalog" id="more" aria-labelledby="more-title">
       <div class="catalog-intro">
-        <h2 id="more-title">Інші послуги</h2>
-        <p>Якщо важко обрати масаж, опишіть Олександру, що вас турбує.</p>
-        <button class="text-link" data-book="Консультація фахівця">Написати фахівцю</button>
+        <h2 id="more-title">Повний прайс</h2>
+        <p id="service-count"></p>
+        <button class="text-link" data-book data-visit>Попросити поради в Олександра</button>
       </div>
       <div id="catalog-list" class="accordion"></div>
     </section>
@@ -96,9 +101,9 @@
           <img src="oleksandr.webp" alt="Олександр Лобаченков у своєму кабінеті" width="720" height="340" loading="lazy">
         </figure>
         <div class="specialist-copy">
-          <p class="role">Масажист і реабілітолог</p>
+          <p class="role">Засновник Nevrologica · Реабілітолог</p>
           <h2 id="about-title">Олександр Лобаченков</h2>
-          <p>Понад 20 років працює з клієнтами. На початку прийому розпитує, де ви відчуваєте напруження й чого очікуєте від масажу. Під час сеансу можна попросити змінити силу натиску.</p>
+          <p>Олександр допомагає обрати процедуру або комплексну програму. У його практиці поєднуються фізіотерапія, остеопатичні техніки, масаж і SPA-процедури. Перед візитом можна обговорити ваші очікування, склад програми та її вартість.</p>
         </div>
       </div>
       <section class="diploma-section" id="diploma" aria-labelledby="education-title">
@@ -196,8 +201,8 @@
 
     <section class="wrap section gift-section" id="gift" aria-labelledby="gift-title">
       <div class="gift-copy">
-        <h2 id="gift-title">Подаруйте масаж близькій людині</h2>
-        <p>Олександр допоможе обрати сеанс, уточнить вартість і підкаже, як отримати сертифікат.</p>
+        <h2 id="gift-title">Подаруйте візит до Nevrologica</h2>
+        <p>Оберіть масаж або SPA-програму разом з Олександром. Він підкаже вартість та як отримати сертифікат.</p>
         <button type="button" class="button primary" data-book data-gift aria-haspopup="dialog">Запитати про сертифікат</button>
       </div>
       <div class="gift-preview" aria-hidden="true">
@@ -221,9 +226,9 @@
 
     <section class="wrap section contacts" id="contacts" aria-labelledby="contacts-title">
       <div class="contact-copy">
-        <h2 id="contacts-title">Запис на масаж</h2>
+        <h2 id="contacts-title">Ваш візит до Nevrologica</h2>
         <a class="phone" href="tel:+380675888896" target="_blank" rel="noopener noreferrer">+380 67 588 88 96</a>
-        <p>Узгодьте час і вартість сеансу з Олександром у Telegram або Viber.</p>
+        <p>Напишіть Олександру в Telegram або Viber. Можна одразу обрати послугу чи спершу запитати, з чого почати.</p>
         <button class="button primary" data-book>Записатися <svg class="icon" aria-hidden="true" width="21" height="21"><use href="#arrow"/></svg></button>
         <div class="address"><address>Миколаїв, вул. Велика Морська, 49</address>
           <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Велика+Морська+49,+Миколаїв,+Україна" target="_blank" rel="noopener noreferrer">Прокласти маршрут <svg class="icon icon-external" aria-hidden="true" width="20" height="20"><use href="#external"/></svg></a>
@@ -289,3 +294,4 @@
   <noscript><p class="wrap">Для перегляду послуг увімкніть JavaScript або зателефонуйте на <a href="tel:+380675888896" target="_blank" rel="noopener noreferrer">+380 67 588 88 96</a>.</p></noscript>
 </body>
 </html>
+
