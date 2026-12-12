@@ -167,9 +167,11 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
 .intro { max-width: 46ch; margin-top: 24px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 36px); margin-top: 32px; }
 .hero-actions .button { min-height: 56px; }
-.hero-trust { display: flex; flex-wrap: wrap; gap: 9px 16px; margin-top: 20px; max-width: 50ch; font-size: 13px; color: var(--muted); }
-.hero-trust a { display: inline-flex; gap: 6px; align-items: center; color: var(--blue); }
-.hero-trust span { border-left: 1px solid #9eb6c7; padding-left: 12px; }
+.hero-trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; max-width: 530px; }
+.trust-fact { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgb(143 170 191 / .35); border-radius: 12px; background: rgb(255 255 255 / .52); }
+.trust-fact .icon { color: var(--blue); width: 28px; height: 28px; stroke-width: 1.7; }
+.trust-fact strong { display: block; font-size: 19px; font-weight: 500; line-height: 1.2; letter-spacing: -.025em; }
+.trust-fact span { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.35; }
 .hero-actions { flex-wrap: wrap; }
 .hero-copy { max-width: 58%; }
 .education-facts { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 24px; }
@@ -185,8 +187,11 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
  .mobile-book { display: flex; position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 16px; right: 16px; z-index: 5; width: calc(100% - 32px); padding-inline: 12px; font-size: 15px; box-shadow: 0 5px 24px rgb(19 38 55 / .18); }
  body:has(dialog[open]) .mobile-book { display: none; }
  footer { padding-bottom: 88px; }
- .hero-trust { font-size: 12px; gap: 8px; }
- .hero-trust span { padding-left: 8px; }
+ .hero-trust { gap: 10px; }
+ .trust-fact { gap: 9px; padding: 12px 10px; }
+ .trust-fact .icon { width: 24px; height: 24px; }
+ .trust-fact strong { font-size: 17px; }
+ .trust-fact span { font-size: 13px; }
  .direction-body h3 { overflow-wrap: anywhere; }
 }
 .service-jump { color: var(--ink); }
