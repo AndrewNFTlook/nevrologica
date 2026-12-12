@@ -263,6 +263,49 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
 .catalog-rows small { display: block; color: var(--muted); font-size: 14px; }
 .catalog-rows li > span:nth-child(2) { font-weight: 500; white-space: nowrap; }
 .catalog-rows button { font-size: 14px; }
+.membership-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 32px; }
+.membership-heading > p { max-width: 40ch; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.membership-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.membership-card { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 38px); border: 1px solid var(--line); background: #f4f7fa; border-radius: 18px; min-width: 0; }
+.membership-card:first-child { background: #eff5ec; border-color: #d5e3cf; }
+.membership-top { display: flex; align-items: center; gap: 20px; }
+.membership-top > div { min-width: 0; }
+.membership-top img { width: clamp(80px, 8vw, 120px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; border-radius: 12px; flex: none; }
+.membership-top h3 { font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.035em; line-height: 1.14; text-wrap: balance; overflow-wrap: anywhere; }
+.membership-duration { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.membership-description { margin-top: 18px; line-height: 1.5; color: var(--muted); }
+.membership-options { margin: auto 0 0; padding: 24px 0 0; border: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.membership-options legend { grid-column: 1 / -1; float: left; width: 100%; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+.membership-options label { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 60px; padding: 12px; border: 1px solid #cbd7df; border-radius: 10px; cursor: pointer; font-size: 16px; background: rgb(255 255 255 / .4); }
+.membership-options label:has(input:checked) { border-color: var(--blue); background: white; }
+.membership-options label:has(input:focus-visible) { outline: 3px solid #0b459d; outline-offset: 3px; }
+.membership-options input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); flex: none; }
+.membership-options label:only-of-type { grid-column: 1 / -1; }
+.membership-hit { display: block; font-size: 11px; padding: 4px 6px; border-radius: 5px; background: #dcf1d6; color: #245b37; white-space: nowrap; }
+.membership-total { margin-top: 22px; margin-bottom: 24px; font-variant-numeric: tabular-nums; }
+.membership-total p { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.membership-total > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.membership-total del { color: var(--muted); font-size: 18px; text-decoration-thickness: 1px; }
+.membership-total strong { font-size: clamp(30px, 3vw, 42px); line-height: 1.2; font-weight: 500; letter-spacing: -.045em; white-space: nowrap; }
+.membership-saving { display: block; color: #316443; font-size: 14px; margin-top: 8px; }
+.membership-book { align-self: start; font-size: 15px; padding-inline: 20px; gap: 10px; }
+@media (max-width: 369px) {
+ .membership-top { display: block; }
+ .membership-top img { width: 72px; margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+ .membership-options label { transition: background-color .2s ease, border-color .2s ease; }
+}
+@media (max-width: 760px) {
+ .membership-heading { display: block; }
+ .membership-heading > p { margin-top: 16px; font-size: 16px; }
+ .membership-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+ .membership-top { gap: 16px; }
+ .membership-top h3 { font-size: 25px; }
+ .membership-card { padding: 22px; }
+ .membership-book { width: 100%; padding-inline: 10px; font-size: 14px; }
+ .membership-options label { padding: 10px; font-size: 15px; }
+}
 
 
 .specialist, .diploma-section, .contacts, .gift-section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 92px); align-items: center; }

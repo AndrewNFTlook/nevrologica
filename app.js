@@ -31,12 +31,13 @@ const featured = [
 
 // The regular price always comes from featured. Expired offers disappear.
 const monthlyOffers = {
+  enabled: false,
   until: '2026-12-31T23:59:59+02:00',
   services: ['back-massage', 'full-body-massage', 'cedar-barrel'],
   discount: 20,
 };
 const offerSection = document.querySelector('#offers');
-if (new Date() <= new Date(monthlyOffers.until)) {
+if (monthlyOffers.enabled && new Date() <= new Date(monthlyOffers.until)) {
   document.querySelector('#offer-list').innerHTML = monthlyOffers.services.map(id => {
     const service = featured.find(item => item.id === id);
     const price = Math.round(service.price * (100 - monthlyOffers.discount) / 100);
@@ -370,6 +371,71 @@ document.querySelector('#catalog-list').innerHTML = directions.map(([name, illus
   </details>`).join('');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const memberships = [
+  {
+    id: 'healthy-back', name: 'Курс «Здорова спина»', illustration: featured[0].illustration,
+    minutes: featured[0].minutes, unitPrice: featured[0].price,
+    variants: [{ sessions: 5, price: 4690 }, { sessions: 10, price: 8800, hit: true }],
+    selected: 1,
+  },
+  {
+    id: 'osteopathic-course', name: 'Курс «Остеопатична корекція»', illustration: 'oleksandr-osteopathic-session',
+    minutes: osteoMinutes, unitPrice: osteoPrice,
+    variants: [{ sessions: 5, price: 5100 }, { sessions: 10, price: 9600 }],
+    selected: 0,
+  },
+  {
+    id: 'phyto-course', name: 'SPA-абонемент «Фітооздоровлення»', illustration: featured[3].illustration,
+    minutes: featured[3].minutes, unitPrice: featured[3].price,
+    subtitle: 'Кедрова бочка, обгортання та відпочинок у термококоні.',
+    variants: [{ sessions: 5, price: 4400 }], selected: 0,
+  },
+  {
+    id: 'ranc-course', name: 'Курс процедур RANC', illustration: 'oleksandr-consultation',
+    minutes: 45, unitPrice: findPriceRow(consultations, 'Паравертебральна блокада RANC')[1],
+    subtitle: 'Доцільність курсу та кількість сеансів узгоджуються з медичним фахівцем.',
+    variants: [{ sessions: 5, price: 5100 }], selected: 0,
+  },
+];
+const membershipMoney = value => new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 }).format(value) + ' грн';
+const membershipList = document.querySelector('#membership-list');
+membershipList.innerHTML = memberships.map(course => `
+  <article class="membership-card" data-course="${course.id}" aria-labelledby="course-${course.id}">
+    <div class="membership-top">
+      <img src="${course.illustration}.webp" width="120" height="120" alt="" loading="lazy">
+      <div><p class="membership-duration">${course.minutes} хв за сеанс</p><h3 id="course-${course.id}">${course.name}</h3></div>
+    </div>
+    ${course.subtitle ? `<p class="membership-description">${course.subtitle}</p>` : ''}
+    <fieldset class="membership-options">
+      <legend>Кількість сеансів</legend>
+      ${course.variants.map((variant, index) => `<label>
+        <input type="radio" name="membership-${course.id}" value="${index}" ${index === course.selected ? 'checked' : ''}>
+        <span>${variant.sessions} сеансів</span>
+        ${variant.hit ? '<span class="membership-hit">Хіт продажів</span>' : ''}
+      </label>`).join('')}
+    </fieldset>
+    <div class="membership-total" aria-live="polite" aria-atomic="true"></div>
+    <a class="button primary membership-book" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true" width="24" height="24"><use href="#telegram-mark"/></svg>Забронювати абонемент</a>
+  </article>`).join('');
+
+function updateMembership(card, course) {
+  const selected = course.variants[Number(card.querySelector('input:checked').value)];
+  const regularPrice = course.unitPrice * selected.sessions;
+  const total = card.querySelector('.membership-total');
+  total.innerHTML = `<p>Вартість за ${selected.sessions} сеансів</p>
+    <div><del aria-label="Звичайна вартість">${membershipMoney(regularPrice)}</del><strong aria-label="Вартість абонемента">${membershipMoney(selected.price)}</strong></div>
+    <span class="membership-saving">Економія ${membershipMoney(regularPrice - selected.price)}</span>`;
+  const bookingLink = card.querySelector('.membership-book');
+  const text = `Доброго дня, Олександре! Хочу забронювати абонемент на ${course.name}, ${selected.sessions} сеансів. Підкажіть деталі.`;
+  bookingLink.href = `https://t.me/+380675888896?text=${encodeURIComponent(text)}`;
+  bookingLink.setAttribute('aria-label', `Забронювати абонемент — ${course.name}, ${selected.sessions} сеансів`);
+}
+memberships.forEach(course => {
+  const card = membershipList.querySelector(`[data-course="${course.id}"]`);
+  updateMembership(card, course);
+  card.querySelector('fieldset').addEventListener('change', () => updateMembership(card, course));
+});
 
 function animateDisclosure(details) {
   const summary = details.querySelector('summary');
