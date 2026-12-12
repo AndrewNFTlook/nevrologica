@@ -141,8 +141,9 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
 .direction-option-action strong { font-weight: 500; }
 @media (min-width: 761px) and (max-width: 1180px) {
   .direction-card { grid-template-columns: minmax(0, 1fr); }
-  .direction-art { grid-column: 1; grid-row: 1; height: 220px; }
+  .direction-art { grid-column: 1; grid-row: 1; height: auto; aspect-ratio: 1.1; }
   .direction-art .service-photo { object-position: center top; }
+  .direction-art .service-photo[src$="-session.webp"] { object-position: center; }
   .direction-body { grid-row: 2; }
 }
 @media (max-width: 760px) {
@@ -151,9 +152,9 @@ html { --header-height: 72px; scroll-padding-top: var(--header-height); }
   .practice-heading > p { font-size: 16px; max-width: 50ch; }
   .direction-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .direction-card { grid-template-columns: minmax(0, 1fr); }
-  .direction-art { grid-column: 1; grid-row: 1; height: 190px; }
+  .direction-art { grid-column: 1; grid-row: 1; height: auto; aspect-ratio: 1.1; }
   .direction-art .service-photo { object-position: center top; }
-  .direction-art .service-photo[src$=".svg"] { object-fit: contain; }
+  .direction-art .service-photo[src$="-session.webp"] { object-position: center; }
   .direction-body { grid-row: 2; padding: 22px; }
   .direction-body h3 { font-size: 28px; }
   .direction-body .direction-label { margin-bottom: 10px; }

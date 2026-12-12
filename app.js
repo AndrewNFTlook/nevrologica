@@ -249,7 +249,7 @@ const [acupunctureName, acupuncturePrice] = consultations[2].find(([title]) => t
 const mainDirections = [
   {
     id: 'physiotherapy', name: 'Фізіотерапія', label: 'Апаратні процедури',
-    illustration: 'physiotherapy', extension: 'svg',
+    illustration: 'physiotherapy-session',
     summary: 'Електрофорез, магнітотерапія, УВЧ та інші апаратні процедури.',
     tags: ['6 видів процедур', 'Окремі сеанси'],
     price: Math.min(...physio[2].map(([, price]) => price)),
@@ -267,7 +267,7 @@ const mainDirections = [
   },
   {
     id: 'acupuncture', name: acupunctureName, displayName: 'Голко&shy;рефлексо&shy;терапія', label: 'Окремий напрям практики',
-    price: acupuncturePrice, illustration: 'acupuncture', extension: 'svg',
+    price: acupuncturePrice, illustration: 'acupuncture-session',
     summary: 'Процедура з використанням тонких голок. Формат сеансу обговорюється до запису.',
     tags: ['Індивідуальний сеанс'],
     description: 'Для запису на голкорефлексотерапію спочатку зв’яжіться з Олександром. Обговоріть свій запит, можливість проведення процедури, її тривалість та підготовку.',
