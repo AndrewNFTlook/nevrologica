@@ -234,7 +234,7 @@ const [back, body, lymph, barrel] = featured.map(featuredRow);
 const directions = [
   ['Масаж спини й тіла', 'oleksandr-back-massage', [back, body, lymph, ...methods[2].slice(1)]],
   zones,
-  ['Остеопатичний масаж', methods[1], [methods[2][0]]],
+  ['Остеопатичний масаж', 'oleksandr-osteopathic-session', [methods[2][0]]],
   ['Кедрова фітобочка та SPA', spa[1], [barrel, ...spa[2]]],
   physio,
   consultations,
@@ -260,7 +260,7 @@ const mainDirections = [
   {
     id: 'osteopathic-massage', name: 'Остеопатичні практики', label: 'Робота з тілом',
     bookingName: osteoName, price: osteoPrice, minutes: osteoMinutes,
-    illustration: 'oleksandr-targeted-massage',
+    illustration: 'oleksandr-osteopathic-session',
     summary: 'Суглобова гімнастика та робота зі спиною, шиєю, грудним відділом і животом.',
     tags: ['Кілька ділянок за сеанс', '120 хвилин'],
     description: 'У прайсі цей сеанс має назву «Новий американський остеопатичний масаж». Він включає пасивну суглобову гімнастику, масаж спини, шиї, грудного відділу та живота. Яким ділянкам приділити увагу, обговоріть з Олександром перед сеансом.',
