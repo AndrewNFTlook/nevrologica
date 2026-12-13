@@ -218,7 +218,7 @@ const catalog = [
         "Сеанс гірудотерапії",
         650,
         60,
-        "Вартість п’явок оплачується окремо."
+        "Без вартості п’явок. Медичні п’явки — від 55 грн/шт. Кількість та загальну суму узгодьте до процедури."
       ],
       [
         "Голкорефлексотерапія",
@@ -508,6 +508,24 @@ function closeService() {
   }
 }
 
+const beeProducts = [
+  { name: 'Мед соняшниковий', price: '400 грн', image: 'sunflower-honey' },
+  { name: 'Настоянка прополісу', price: '250 грн', image: 'propolis-tincture' },
+  { name: 'Настоянка бджолиного подмору', price: '250 грн', image: 'bee-podmor-tincture' },
+  { name: 'Настоянка воскової молі', price: '250 грн', image: 'wax-moth-tincture' },
+  { name: 'Трутневий гомогенат', detail: 'Натуральний', price: '900 грн', unit: '/ 0,5 л', image: 'drone-homogenate' },
+  { name: 'Перга бджолина', detail: 'Бджолиний хліб', price: '2 300 грн', unit: '/ 1 кг', image: 'bee-pollen-bread' },
+  { name: 'Прополіс натуральний', price: 'Ціна за запитом', image: 'raw-propolis' },
+];
+document.querySelector('#bee-product-list').innerHTML = beeProducts.map((product, index) => `
+  <article class="bee-card${index === 0 ? ' bee-card-lead' : ''}">
+    <img src="${product.image}.webp" alt="Ілюстрація — ${product.name}" width="600" height="600" loading="lazy">
+    <div class="bee-card-copy"><h3>${product.name}</h3>${product.detail ? `<p>${product.detail}</p>` : ''}
+      <div class="bee-price"><strong>${product.price}</strong>${product.unit ? `<span>${product.unit}</span>` : ''}</div>
+      <button class="button primary" data-book="${product.name}" data-product aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="20" height="20"><use href="#telegram-mark"/></svg>Замовити<svg class="brand-icon" aria-hidden="true" width="20" height="20"><use href="#viber-mark"/></svg></button>
+    </div>
+  </article>`).join('');
+
 function openBooking(button) {
   const name = button.dataset.book;
   const isGift = button.hasAttribute('data-gift');
@@ -527,6 +545,13 @@ function openBooking(button) {
   else if (button.hasAttribute('data-spa')) draft = 'Доброго дня! Мене цікавить комплекс «Кедрова бочка + Масаж». Підберіть, будь ласка, зручний час.';
   else if (button.hasAttribute('data-question')) draft = 'Доброго дня, Олександре! Хочу поставити запитання про процедуру RANC, її показання, ризики та кваліфікацію виконавця.';
   else if (name) draft = `Вітаю! Хочу записатися на послугу «${name}». Підкажіть, будь ласка, коли є вільний час?`;
+  if (button.hasAttribute('data-product')) {
+    draft = `Доброго дня, Олександре! Хочу замовити ${name}. Підкажіть наявність та як забрати.`;
+    booking.querySelector('#booking-title').textContent = 'Замовити продукцію';
+  }
+  if (button.hasAttribute('data-hirudo') || name === 'Сеанс гірудотерапії' || name === 'Гірудотерапія') {
+    draft = 'Доброго дня, Олександре! Хочу дізнатися детальніше про гірудотерапію та записатися на сеанс.';
+  }
   if (button.dataset.draft) draft = button.dataset.draft;
   booking.querySelector('#booking-draft').textContent = draft;
   booking.querySelector('#telegram').href = `https://t.me/+380675888896?text=${encodeURIComponent(draft)}`;
