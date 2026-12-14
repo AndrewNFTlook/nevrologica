@@ -762,3 +762,24 @@ a.rating:is(:hover, :focus-visible) { background: var(--blue); color: white; }
 
 .spa-special-sale .spa-special-price { margin-top: 12px; }
 
+/* Native mobile product carousel, with enough room to preview the next item. */
+.bee-swipe-hint { display: none; }
+@media (max-width: 760px) {
+ body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+ footer { padding-bottom: 0; }
+ html { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+ .mobile-book { bottom: 0; left: 0; right: 0; width: 100%; height: calc(56px + env(safe-area-inset-bottom, 0px)); min-height: 56px; margin: 0; padding: 0 12px env(safe-area-inset-bottom, 0px); border-radius: 0; gap: 8px; font-size: clamp(12px, 3.4vw, 14px); z-index: 40; box-shadow: 0 -3px 16px rgb(19 38 55 / .1); }
+ .mobile-book > span { white-space: nowrap; }
+ .mobile-book .brand-icon { width: 20px; height: 20px; }
+ .bee-swipe-hint { display: block; color: var(--muted); font-size: 13px; margin: -12px 0 18px; }
+ .bee-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(100% - 36px); gap: 12px; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 8px; scroll-padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+ .bee-grid::-webkit-scrollbar { display: none; }
+ .bee-grid:focus-visible { outline-offset: -3px; }
+ .bee-grid > .bee-card { display: flex; grid-column: auto; scroll-snap-align: start; scroll-snap-stop: always; }
+ .bee-grid > .bee-card:last-child { scroll-snap-align: end; }
+ .bee-grid .bee-card > img { width: 100%; height: auto; aspect-ratio: 1.35; object-fit: cover; }
+ .bee-grid .bee-card-copy { padding: 20px; justify-content: start; }
+ .bee-grid .bee-card h3 { font-size: 23px; min-height: 2.5em; }
+ .bee-grid .bee-price { margin-top: auto; }
+}
+
