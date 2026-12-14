@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://andrewnftlook.github.io/nevrologica/oleksandr.webp">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="mark.svg?v=original" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=gallery-15">
-  <script src="app.js?v=gallery-15" defer></script>
+  <link rel="stylesheet" href="styles.css?v=spa-details-16">
+  <script src="app.js?v=spa-details-16" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
@@ -47,8 +47,9 @@
       <a class="brand" href="#main" aria-label="Nevrologica — головна"><img src="nevrologica-logo.svg" alt="NEVROLOGICA" width="320" height="56"></a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Відкрити меню"><svg class="icon icon-menu" aria-hidden="true" width="20" height="20"><use href="#menu"/></svg><svg class="icon icon-close" aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button>
       <nav id="site-nav" aria-label="Головна навігація">
-        <a href="#program">Напрями</a><a href="#more">Послуги й ціни</a><a href="#about">Про фахівця</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
+        <a href="#memberships" class="mobile-offers-link">Знижки та абонементи</a><a href="#program">Напрями</a><a href="#more">Послуги й ціни</a><a href="#about">Про фахівця</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
       </nav>
+      <a class="button primary header-offers" href="#memberships">Знижки та абонементи</a>
       <div class="header-contacts">
       <div class="header-messengers" aria-label="Запис у месенджерах">
         <button type="button" class="header-messenger telegram-color" data-book data-visit aria-haspopup="dialog" aria-label="Записатися через Telegram"><svg class="brand-icon" aria-hidden="true" width="22" height="22"><use href="#telegram-mark"/></svg></button>
@@ -69,9 +70,10 @@
           <div class="hero-trust" aria-label="Освіта та досвід">
             <div class="trust-fact"><svg class="icon" aria-hidden="true" width="28" height="28"><use href="#trust-graduation-cap"/></svg><div><strong>Вища освіта</strong><span>Фізична реабілітація</span></div></div>
             <div class="trust-fact"><svg class="icon" aria-hidden="true" width="28" height="28"><use href="#trust-badge-check"/></svg><div><strong>20+ років</strong><span>практики</span></div></div>
-                      <a class="rating hero-rating" href="https://pokupon.ua/uk/places/item/60840-nevrologica-doktora-a-a-lobachenkova/review" target="_blank" rel="noopener noreferrer" aria-label="Рейтинг 4,93 на Pokupon. Відкрити відгуки в новій вкладці"><svg class="icon icon-star" aria-hidden="true" width="28" height="28"><use href="#star"/></svg><strong>4,93</strong> на Pokupon<svg class="icon icon-external" aria-hidden="true" width="18" height="18"><use href="#external"/></svg></a>
+                      <div class="rating hero-rating" aria-label="Рейтинг 4,93 з 5 на Pokupon"><svg class="icon icon-star" aria-hidden="true" width="28" height="28"><use href="#star"/></svg><strong>4,93</strong><span>/ 5 на Pokupon</span></div>
           </div><div class="hero-actions">
             <button class="button primary" data-book data-visit>Записатися в Telegram / Viber <svg class="icon" aria-hidden="true" width="21" height="21"><use href="#arrow"/></svg></button>
+            <a class="button primary hero-offers" href="#memberships">Знижки та абонементи <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></a>
           </div>
           <a class="location" href="#contacts">
             <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
@@ -117,15 +119,20 @@
         <p>Процедура із застосуванням медичних п’явок. До запису обговоріть з фахівцем показання, протипоказання та можливі ризики. Кількість п’явок підбирається індивідуально на консультації.</p>
         <dl class="hirudo-prices"><div><dt>Сеанс · 60 хв</dt><dd>650 грн</dd></div><div><dt>Медичні п’явки · за 1 шт.</dt><dd>від 55 грн</dd></div></dl>
         <p class="hirudo-note">650 грн — вартість сеансу без п’явок. Загальна сума залежить від їхньої кількості й узгоджується до процедури.</p>
+        <a class="text-link hirudo-details" data-service="hirudotherapy" href="?service=hirudotherapy">Детальніше про процедуру</a>
         <button class="button primary" data-book="Гірудотерапія" data-hirudo>Записатися на гірудотерапію <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></button>
       </div>
     </section>
 
     <section class="wrap section" id="memberships" aria-labelledby="memberships-title">
       <div class="membership-heading">
-        <div><p class="role">Кілька візитів за вигіднішою ціною</p><h2 id="memberships-title">Абонементи на курс</h2></div>
+        <div><p class="role">Кілька візитів за вигіднішою ціною</p><h2 id="memberships-title">Знижки та абонементи</h2></div>
         <p>Оберіть програму й кількість сеансів. Умови використання абонемента, оплату та графік візитів узгодьте з Олександром.</p>
       </div>
+      <article class="spa-special">
+        <img src="spa-programs.webp" width="600" height="400" alt="Ілюстрація кедрової фітобочки та SPA-приладдя" loading="lazy">
+        <div class="spa-special-copy"><p class="role">SPA-програма · для одного</p><h3>«Фітожар + масаж»</h3><p>Кедрова бочка, скрабування, обгортання й термококон, фіточаювання та два види масажу.</p><div class="spa-special-price"><strong>2 000 грн</strong><span>120 хв · 2 години</span></div><div class="spa-special-actions"><a class="text-link" href="?service=fitozhar-massage" data-service="fitozhar-massage">Склад процедури <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#arrow"/></svg></a><button class="button primary" data-book="Фітожар + масаж для одного" data-spa>Забронювати SPA-програму</button></div></div>
+      </article>
       <div class="membership-grid" id="membership-list"></div>
     </section>
 
@@ -167,11 +174,11 @@
     <section class="wrap section" id="reviews" data-slider aria-labelledby="reviews-title">
       <div class="section-heading heading-row slider-heading">
         <h2 id="reviews-title">Відгуки клієнтів</h2>
-        <a class="rating" href="https://pokupon.ua/uk/places/item/60840-nevrologica-doktora-a-a-lobachenkova/review" target="_blank" rel="noopener noreferrer" aria-label="4,93 на Pokupon. Переглянути відгуки в новій вкладці">
+        <div class="rating" aria-label="Рейтинг 4,93 з 5 на Pokupon">
           <svg class="icon icon-star" aria-hidden="true" width="21" height="21"><use href="#star"/></svg>
           <strong>4,93</strong> на Pokupon
-          <svg class="icon icon-external" aria-hidden="true" width="18" height="18"><use href="#external"/></svg>
-        </a>
+          
+        </div>
         <div class="slider-controls" aria-label="Гортання"><button type="button" class="slide-button" data-step="-1" aria-controls="pokupon-reviews" aria-label="Назад — відгуки"><svg class="icon icon-prev" aria-hidden="true" width="20" height="20"><use href="#prev"/></svg></button><button type="button" class="slide-button" data-step="1" aria-controls="pokupon-reviews" aria-label="Далі — відгуки"><svg class="icon icon-next" aria-hidden="true" width="20" height="20"><use href="#next"/></svg></button></div>
       </div>
       <div class="review-grid slider-track" id="pokupon-reviews" role="region" aria-labelledby="reviews-title" tabindex="0">
@@ -253,7 +260,7 @@
     <div class="wrap footer-inner">
       <a class="brand" href="#main" aria-label="Nevrologica — головна"><img src="nevrologica-logo.svg" alt="NEVROLOGICA" width="320" height="56" loading="lazy"></a>
       <div class="socials" aria-label="Соціальні мережі та профіль кабінету">
-        <a href="#booking" data-book data-visit aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="20" height="20"><use href="#telegram-mark"/></svg>Telegram</a><a href="#booking" data-book data-visit aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="20" height="20"><use href="#viber-mark"/></svg>Viber</a><a href="https://www.instagram.com/nevrologica_mykolaiv/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=100011193961378" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/channel/UC-7K_w24-mFTP86pM8x_5rw" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://pokupon.ua/uk/places/item/60840-nevrologica-doktora-a-a-lobachenkova" target="_blank" rel="noopener noreferrer">Pokupon</a>
+        <a href="#booking" data-book data-visit aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="20" height="20"><use href="#telegram-mark"/></svg>Telegram</a><a href="#booking" data-book data-visit aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="20" height="20"><use href="#viber-mark"/></svg>Viber</a><a href="https://www.instagram.com/nevrologica_mykolaiv/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=100011193961378" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/channel/UC-7K_w24-mFTP86pM8x_5rw" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
     </div>
   </footer>

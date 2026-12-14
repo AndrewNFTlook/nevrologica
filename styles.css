@@ -461,7 +461,7 @@ details[open]:not([data-animating="closing"]) > summary .icon-down { transform: 
 .rating strong { font-size: 21px; letter-spacing: -.03em; font-weight: 600; }
 .rating .icon-star { width: 21px; height: 21px; color: inherit; }
 .rating .icon-external { width: 18px; height: 18px; margin-left: 3px; }
-.rating:is(:hover, :focus-visible) { background: var(--blue); color: white; }
+a.rating:is(:hover, :focus-visible) { background: var(--blue); color: white; }
 .icon-star { color: var(--blue); fill: currentColor; stroke: none; width: 16px; height: 16px; }
 .review-card blockquote { order: -1; margin: 18px 0 24px; font-size: clamp(18px, 1.55vw, 24px); letter-spacing: -.02em; line-height: 1.42; }
 .read-review { order: -1; margin: -14px 0 12px; }
@@ -712,4 +712,39 @@ details[open]:not([data-animating="closing"]) > summary .icon-down { transform: 
  .hirudo-prices dt { font-size: 14px; }
  .hirudo-prices dd { font-size: 21px; }
 }
+
+/* Membership navigation and verified procedure composition. */
+.header-offers { white-space: nowrap; font-size: 13px; padding: 10px 14px; min-height: 40px; }
+.header nav .mobile-offers-link { display: none; }
+.hero-actions { gap: 12px; }
+.hero-trust .hero-rating span { margin-top: 0; color: inherit; font-size: 14px; }
+.membership-details { align-self: start; margin: 0 0 20px; }
+.offer-details { margin-bottom: 16px; }
+.spa-special { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 54px); padding: clamp(22px, 3vw, 40px); margin-bottom: 24px; border: 1px solid #d5e3cf; background: #f1f6ee; border-radius: 18px; align-items: center; }
+.spa-special > img { width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; }
+.spa-special h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -.035em; margin: 10px 0 16px; }
+.spa-special-copy > p:not(.role) { color: var(--muted); line-height: 1.6; }
+.spa-special-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 22px 0; }
+.spa-special-price strong { font-size: 32px; font-weight: 500; letter-spacing: -.035em; }
+.spa-special-price span { color: var(--muted); font-size: 15px; }
+.spa-special-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+.spa-special-actions .button { font-size: 14px; padding-inline: 20px; }
+.catalog-row-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px 14px; }
+.catalog-row-actions .text-link { font-size: 13px; }
+.drawer-content .official-service-name { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+.drawer-content .course-inclusions { padding: 16px; background: var(--mist); border-radius: 12px; }
+.procedure-steps-title { font-size: 22px; margin-bottom: 14px; }
+.procedure-steps { margin: 0 0 28px; padding-left: 24px; }
+.procedure-steps li { padding: 9px 0 9px 6px; border-bottom: 1px solid var(--line); line-height: 1.5; }
+@media (max-width: 1500px) and (min-width: 881px) { .header-phone span { display: none; } .header-phone { width: 32px; justify-content: center; } }
+@media (max-width: 1180px) { .header-offers { display: none; } }
+@media (max-width: 880px) { .header nav .mobile-offers-link { display: inline-flex; color: var(--blue); background: var(--mist); border-radius: 12px; } }
+@media (max-width: 760px) {
+ .spa-special { grid-template-columns: minmax(0, 1fr); }
+ .spa-special > img { aspect-ratio: 1.45; }
+ .catalog-row-actions { max-width: 180px; }
+ .hero-actions { gap: 12px; }
+}
+
+.hirudo-details { margin-top: 20px; display: flex; width: fit-content; }
 

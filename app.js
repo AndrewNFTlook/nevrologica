@@ -45,6 +45,7 @@ if (monthlyOffers.enabled && new Date() <= new Date(monthlyOffers.until)) {
       <div class="offer-image"><img src="${service.illustration}.${service.extension || 'webp'}" alt="" width="600" height="400" loading="lazy"><span class="offer-discount">−${monthlyOffers.discount}%</span></div>
       <div class="offer-body"><h3>${service.name}</h3><p>${service.summary}</p>
         <div class="offer-prices"><del aria-label="Звичайна ціна">${service.price} грн</del><strong aria-label="Ціна зі знижкою">${price} грн</strong><span>${service.minutes} хв</span></div>
+        <a class="text-link offer-details" href="?service=${service.id}" data-service="${service.id}">Склад процедури</a>
         <button class="button primary" data-book="${service.name} — акція грудня, ${price} грн замість ${service.price} грн" aria-haspopup="dialog">Записатися зі знижкою <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#arrow"/></svg></button>
       </div></article>`;
   }).join('');
@@ -267,6 +268,19 @@ const programExample = {
   id: 'fitozhar-massage', name: spaName, price: spaPrice, minutes: spaMinutes,
   illustration: spa[1], description: spaDetails,
 };
+programExample.officialName = spaName;
+programExample.name = 'SPA-програма «Фітожар + масаж» (для одного)';
+programExample.spa = true;
+programExample.description = 'Повний склад програми на 120 хвилин. Усі перелічені етапи входять у вартість 2 000 грн; фіточаювання відбувається в межах програми.';
+programExample.steps = [
+  'Фітопаросауна в кедровій бочці — двічі по 15 хв (разом 30 хв).',
+  'Скрабування тіла — 15 хв.',
+  'Обгортання та термококон — 30 хв.',
+  'Запашне фіточаювання.',
+  'Міофасціальний масаж спини — 30 хв.',
+  'Самурайський бамбуковий масаж — 15 хв.',
+];
+spa[2].find(([name]) => name === spaName)[3] = programExample.steps.join(' ');
 const [osteoName, osteoPrice, osteoMinutes] = methods[2][0];
 const [acupunctureName, acupuncturePrice] = consultations[2].find(([title]) => title === 'Голкорефлексотерапія');
 const mainDirections = [
@@ -309,12 +323,18 @@ const previousDirections = [...mainDirections];
 mainDirections.splice(0, mainDirections.length,
   { ...featured[0], name: 'Оздоровчий масаж спини та шиї', label: 'Масаж від реабілітолога', tags: ['40 хвилин'], cta: 'Записатися на масаж', description: 'Робота з м’язами спини, шиї та плечового поясу. Інтенсивність і ділянки уваги узгодьте з реабілітологом перед сеансом.', summary: 'Робота з напруженими м’язами спини й шиї. Інтенсивність підбирається індивідуально.' },
   { ...previousDirections[1], name: 'Остеопатичний масаж', cta: 'Обговорити сеанс', summary: 'М’які мануальні та масажні техніки, суглобова гімнастика й робота з кількома ділянками тіла.' },
-  { ...programExample, name: 'Кедрова бочка + Кокон + Масаж', label: 'SPA-комплекс', tags: ['120 хвилин', 'Для одного'], cta: 'Забронювати SPA-день', spa: true, summary: 'Фітопаросауна, обгортання, відпочинок у термококоні та масаж в одному відвідуванні.' },
+  { ...programExample, name: 'Фітожар + масаж для одного', label: 'SPA-програма', tags: ['120 хвилин', 'Для одного'], cta: 'Забронювати SPA-програму', spa: true, summary: 'Фітопаросауна, обгортання, відпочинок у термококоні та масаж в одному відвідуванні.' },
   { id: 'body-massage', name: 'Антицелюлітний та лімфодренажний масаж', label: 'Два формати на вибір', illustration: 'lymphatic-detail', price: 1100, minutes: 60, tags: ['60 хвилин', '1100 грн за сеанс'], cta: 'Записатися на курс', summary: 'Пальцева робота з проблемними зонами або загальний лімфодренажний сеанс. Методика й формат узгоджуються окремо.', description: 'Антицелюлітний масаж з обгортанням і загальний лімфодренажний масаж — окремі послуги по 1100 грн за 60 хвилин. Можливість пальцевої методики без олії та кількість сеансів обговоріть з Олександром.', options: [methods[2][3], ['Лімфодренажний масаж',1100,60]] },
   { id: 'ranc', name: 'Процедура RANC', label: 'За попереднім обговоренням', illustration: 'oleksandr-consultation', price: 1200, minutes: 45, tags: ['45 хвилин'], cta: 'Поставити запитання', question: true, summary: 'Паравертебральна процедура. Показання, обмеження й можливість проведення необхідно обговорити до запису.', description: 'У прайсі послуга зазначена як паравертебральна блокада RANC. Це інвазивна процедура, що потребує попередньої оцінки показань, протипоказань і ризиків медичним фахівцем. Напишіть Олександру, щоб уточнити деталі та кваліфікацію виконавця.' },
   { id: 'gift-certificate', name: 'Подарунковий сертифікат', label: 'Подарунок близькій людині', gift: true, illustration: 'gift-certificate-illustration', tags: ['На послугу або суму'], cta: 'Оформити сертифікат', priceText: 'Суму обираєте ви', summary: 'Подаруйте час для відпочинку. Оберіть процедуру або суму та уточніть електронне чи паперове оформлення.', description: 'Напишіть Олександру, щоб обрати послугу або суму сертифіката й уточнити доступний формат оформлення та спосіб отримання.' }
 );
-function bookingAttrs(service) { return service.gift ? 'data-gift' : service.spa ? 'data-spa' : service.question ? 'data-question' : ''; }
+mainDirections[0].officialName = featured[0].name;
+mainDirections[1].officialName = osteoName;
+mainDirections[4].officialName = 'Паравертебральна блокада RANC';
+function bookingAttrs(service) {
+  if (service.membership) return `data-membership data-draft="${service.draft}"`;
+  return service.gift ? 'data-gift' : service.spa ? 'data-spa' : service.question ? 'data-question' : '';
+}
 function priceLabel(service) {
   if (service.priceText) return service.priceText;
   return `${service.from ? 'від ' : ''}${service.price}${service.priceTo ? '–' + service.priceTo : ''} грн`;
@@ -366,7 +386,7 @@ document.querySelector('#catalog-list').innerHTML = directions.map(([name, illus
     <ul class="catalog-rows">${services.map(([title, price, minutes, note]) => `
       <li><span>${title}${minutes ? `<small>${minutes} хв</small>` : ''}${note ? `<small>${note}</small>` : ''}</span>
         <span>${price ? `${price} грн` : 'Уточнити'}</span>
-        <button class="text-link" data-book="${title}" aria-label="Записатися — ${title}">Записатися</button></li>`).join('')}
+        <span class="catalog-row-actions"><a class="text-link" data-service="price-${directions.flatMap(([, , rows]) => rows).findIndex(row => row[0] === title)}" href="?service=price-${directions.flatMap(([, , rows]) => rows).findIndex(row => row[0] === title)}">Детальніше</a><button class="text-link" data-book="${title}" aria-label="Записатися — ${title}">Записатися</button></span></li>`).join('')}
     </ul>
   </details>`).join('');
 
@@ -416,6 +436,7 @@ membershipList.innerHTML = memberships.map(course => `
       </label>`).join('')}
     </fieldset>
     <div class="membership-total" aria-live="polite" aria-atomic="true"></div>
+    <a class="text-link membership-details" data-service="${course.id}" href="?service=${course.id}">Склад процедури <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#arrow"/></svg></a>
     <button type="button" class="button primary membership-book" data-book data-membership aria-haspopup="dialog"><svg class="brand-icon" aria-hidden="true" width="24" height="24"><use href="#telegram-mark"/></svg><span>Забронювати абонемент</span><svg class="brand-icon" aria-hidden="true" width="24" height="24"><use href="#viber-mark"/></svg></button>
   </article>`).join('');
 
@@ -468,9 +489,44 @@ function animateDisclosure(details) {
 }
 document.querySelectorAll('details').forEach(animateDisclosure);
 
+function resolveService(id) {
+  if (id === 'hirudotherapy') return {
+    id, name: 'Гірудотерапія', officialName: 'Сеанс гірудотерапії', price: 650, minutes: 60,
+    illustration: 'hirudotherapy',
+    description: 'Сеанс із застосуванням медичних п’явок. Кількість підбирається індивідуально на консультації. Медичні п’явки оплачуються окремо — від 55 грн за штуку. Загальна сума узгоджується до процедури.',
+  };
+  const course = memberships.find(item => item.id === id);
+  if (course) {
+    const card = membershipList.querySelector(`[data-course="${id}"]`);
+    const selected = course.variants[Number(card.querySelector('input:checked').value)];
+    const unit = course.id === 'healthy-back' ? featured[0]
+      : course.id === 'osteopathic-course' ? previousDirections[1]
+      : course.id === 'phyto-course' ? featured[3] : mainDirections.find(item => item.id === 'ranc');
+    return { ...unit, id, name: course.name, officialName: unit.officialName || unit.bookingName || unit.name,
+      illustration: course.illustration, price: selected.price, membership: true,
+      minutes: course.minutes, options: undefined,
+      courseNote: `${selected.sessions} сеансів по ${course.minutes} хв. Ціна вказана за весь абонемент. Графік візитів та умови використання узгоджуються до оплати.`,
+      draft: `Доброго дня, Олександре! Хочу забронювати абонемент на ${course.name}, ${selected.sessions} сеансів. Підкажіть деталі.`,
+      cta: 'Забронювати абонемент',
+    };
+  }
+  if (id?.startsWith('price-')) {
+    const row = directions.flatMap(([, , rows]) => rows)[Number(id.slice(6))];
+    if (!row) return;
+    const [name, price, minutes, note] = row;
+    const source = [programExample, ...featured, ...previousDirections, ...mainDirections].find(item => item.name === name || item.bookingName === name || item.officialName === name);
+    const group = directions.find(([, , rows]) => rows.includes(row));
+    return { ...source, id, name, officialName: name, price, minutes, options: undefined,
+      illustration: source?.illustration || group[1],
+      description: note || source?.description || 'Послуга за прайсом Nevrologica. Точний склад, послідовність та підготовку до цього сеансу уточніть в Олександра перед записом.',
+    };
+  }
+  return [programExample, ...mainDirections, ...previousDirections, ...featured].find(item => item.id === id);
+}
+
 function showService() {
   const id = new URL(location.href).searchParams.get('service');
-  const service = [...mainDirections, ...previousDirections, programExample, ...featured].find(item => item.id === id);
+  const service = resolveService(id);
   if (!service) {
     if (panel.open) {
       panel.close();
@@ -486,13 +542,16 @@ function showService() {
   if (service.id !== currentService) {
     panel.querySelector('.drawer-content').innerHTML = `
       <h2 id="detail-title">${service.name}</h2>
+      <p class="official-service-name">Назва за прайсом: ${service.officialName || service.bookingName || service.name}</p>
       ${picture(service)}
       <div class="price"><strong>${priceLabel(service)}</strong>${service.minutes ? `<span>${service.minutes} хв</span>` : ''}</div>
       <p>${service.description}</p>
+      ${service.courseNote ? `<p class="course-inclusions">${service.courseNote}</p>` : ''}
+      ${service.steps ? `<h3 class="procedure-steps-title">Склад процедури</h3><ol class="procedure-steps">${service.steps.map(step => `<li>${step}</li>`).join('')}</ol>` : ''}
       ${service.options ? `<ul class="direction-options">${service.options.map(([name, price, minutes, note]) => `
         <li><div><h3>${name}</h3>${minutes ? `<span>${minutes} хв</span>` : ''}${note ? `<p>${note}</p>` : ''}</div>
           <div class="direction-option-action"><strong>${price} грн</strong><button class="text-link" data-book="${name}">Записатися</button></div></li>`).join('')}</ul>` : ''}
-      <button class="button primary" data-book="${service.bookingName || service.name}" ${bookingAttrs(service)}>${service.group ? 'Обговорити варіанти' : 'Записатися'}</button>`;
+      <button class="button primary" data-book="${service.bookingName || service.name}" ${bookingAttrs(service)}>${service.cta || (service.spa ? 'Забронювати SPA-програму' : service.group ? 'Обговорити варіанти' : 'Записатися')}</button>`;
     panel.scrollTop = 0;
     currentService = service.id;
   }
@@ -542,7 +601,7 @@ function openBooking(button) {
   if (isGift) draft = 'Доброго дня, Олександре! Хочу оформити подарунковий сертифікат. Підкажіть варіанти.';
   else if (isProgram) draft = 'Вітаю, Олександре! Хочу підібрати програму відновлення. Чи можемо обговорити процедури, тривалість і вартість?';
   else if (isVisit) draft = 'Доброго дня, Олександре! Хочу записатися на оздоровчий масаж. Підкажіть, які є вільні віконця на найближчі дні?';
-  else if (button.hasAttribute('data-spa')) draft = 'Доброго дня! Мене цікавить комплекс «Кедрова бочка + Масаж». Підберіть, будь ласка, зручний час.';
+  else if (button.hasAttribute('data-spa')) draft = 'Доброго дня, Олександре! Хочу записатися на SPA-програму «Фітожар + масаж» (120 хв). Підкажіть вільні віконця.';
   else if (button.hasAttribute('data-question')) draft = 'Доброго дня, Олександре! Хочу поставити запитання про процедуру RANC, її показання, ризики та кваліфікацію виконавця.';
   else if (name) draft = `Вітаю! Хочу записатися на послугу «${name}». Підкажіть, будь ласка, коли є вільний час?`;
   if (button.hasAttribute('data-product')) {
