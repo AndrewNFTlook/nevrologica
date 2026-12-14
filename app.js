@@ -271,7 +271,17 @@ const programExample = {
 programExample.officialName = spaName;
 programExample.name = 'SPA-програма «Фітожар + масаж» (для одного)';
 programExample.spa = true;
-programExample.description = 'Повний склад програми на 120 хвилин. Усі перелічені етапи входять у вартість 2 000 грн; фіточаювання відбувається в межах програми.';
+// Single-visit discount chosen with the owner's representative; regular price comes from the price list.
+const spaSingleVisitOffer = { regularPrice: spaPrice, price: 1600 };
+const spaMoney = value => new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 }).format(value) + ' грн';
+const spaDiscount = Math.round((1 - spaSingleVisitOffer.price / spaSingleVisitOffer.regularPrice) * 100);
+programExample.regularPrice = spaSingleVisitOffer.regularPrice;
+programExample.price = spaSingleVisitOffer.price;
+programExample.description = `Повний склад програми на 120 хвилин. Акційна ціна одного візиту — ${spaMoney(programExample.price)} замість ${spaMoney(programExample.regularPrice)}. Усі перелічені етапи входять у вартість; фіточаювання відбувається в межах програми.`;
+const spaSpecial = document.querySelector('.spa-special');
+spaSpecial.querySelector('.spa-special-price').innerHTML = `<del aria-label="Звичайна ціна">${spaMoney(programExample.regularPrice)}</del><strong aria-label="Акційна ціна">${spaMoney(programExample.price)}</strong><span>120 хв · 2 години</span>`;
+spaSpecial.querySelector('.spa-special-saving').textContent = `Економія ${spaMoney(programExample.regularPrice - programExample.price)} за один візит`;
+spaSpecial.querySelector('.spa-promo-percent').textContent = `−${spaDiscount}%`;
 programExample.steps = [
   'Фітопаросауна в кедровій бочці — двічі по 15 хв (разом 30 хв).',
   'Скрабування тіла — 15 хв.',
@@ -372,7 +382,7 @@ gallery.innerHTML = mainDirections.map(service => `
       <h3>${service.displayName || service.name}</h3>
       <p>${service.summary}</p>
       <ul class="direction-tags">${service.tags.map(tag => `<li>${tag}</li>`).join('')}</ul>
-      <div class="price"><strong>${priceLabel(service)}</strong></div>
+      <div class="price">${service.regularPrice ? `<del class="service-regular-price">${spaMoney(service.regularPrice)}</del>` : ''}<strong>${priceLabel(service)}</strong></div>
       <div class="direction-actions">
         <a class="text-link" data-service="${service.id}" href="?service=${service.id}" aria-label="Детальніше — ${service.name}">Детальніше <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#arrow"/></svg></a>
         <button class="button primary" data-book="${service.bookingName || service.name}" ${bookingAttrs(service)} aria-label="Записатися — ${service.name}">${service.cta || 'Записатися'}</button>
@@ -385,7 +395,7 @@ document.querySelector('#catalog-list').innerHTML = directions.map(([name, illus
     <summary><img src="${illustration}.webp" alt="" width="168" height="168" loading="lazy"><span>${name}<small>від ${Math.min(...services.map(([, price]) => price))} грн</small></span><svg class="icon icon-down" aria-hidden="true" width="20" height="20"><use href="#down"/></svg></summary>
     <ul class="catalog-rows">${services.map(([title, price, minutes, note]) => `
       <li><span>${title}${minutes ? `<small>${minutes} хв</small>` : ''}${note ? `<small>${note}</small>` : ''}</span>
-        <span>${price ? `${price} грн` : 'Уточнити'}</span>
+        <span>${title === spaName ? `<del class="service-regular-price">${spaMoney(spaPrice)}</del><strong class="catalog-sale-price">${spaMoney(programExample.price)}</strong><small>−${spaDiscount}% · один візит</small>` : price ? `${price} грн` : 'Уточнити'}</span>
         <span class="catalog-row-actions"><a class="text-link" data-service="price-${directions.flatMap(([, , rows]) => rows).findIndex(row => row[0] === title)}" href="?service=price-${directions.flatMap(([, , rows]) => rows).findIndex(row => row[0] === title)}">Детальніше</a><button class="text-link" data-book="${title}" aria-label="Записатися — ${title}">Записатися</button></span></li>`).join('')}
     </ul>
   </details>`).join('');
@@ -516,9 +526,9 @@ function resolveService(id) {
     const [name, price, minutes, note] = row;
     const source = [programExample, ...featured, ...previousDirections, ...mainDirections].find(item => item.name === name || item.bookingName === name || item.officialName === name);
     const group = directions.find(([, , rows]) => rows.includes(row));
-    return { ...source, id, name, officialName: name, price, minutes, options: undefined,
+    return { ...source, id, name, officialName: name, price: name === spaName ? programExample.price : price, minutes, options: undefined,
       illustration: source?.illustration || group[1],
-      description: note || source?.description || 'Послуга за прайсом Nevrologica. Точний склад, послідовність та підготовку до цього сеансу уточніть в Олександра перед записом.',
+      description: name === spaName ? programExample.description : note || source?.description || 'Послуга за прайсом Nevrologica. Точний склад, послідовність та підготовку до цього сеансу уточніть в Олександра перед записом.',
     };
   }
   return [programExample, ...mainDirections, ...previousDirections, ...featured].find(item => item.id === id);
@@ -544,7 +554,7 @@ function showService() {
       <h2 id="detail-title">${service.name}</h2>
       <p class="official-service-name">Назва за прайсом: ${service.officialName || service.bookingName || service.name}</p>
       ${picture(service)}
-      <div class="price"><strong>${priceLabel(service)}</strong>${service.minutes ? `<span>${service.minutes} хв</span>` : ''}</div>
+      <div class="price">${service.regularPrice ? `<del class="service-regular-price">${spaMoney(service.regularPrice)}</del>` : ''}<strong>${priceLabel(service)}</strong>${service.minutes ? `<span>${service.minutes} хв</span>` : ''}</div>
       <p>${service.description}</p>
       ${service.courseNote ? `<p class="course-inclusions">${service.courseNote}</p>` : ''}
       ${service.steps ? `<h3 class="procedure-steps-title">Склад процедури</h3><ol class="procedure-steps">${service.steps.map(step => `<li>${step}</li>`).join('')}</ol>` : ''}

@@ -748,3 +748,15 @@ a.rating:is(:hover, :focus-visible) { background: var(--blue); color: white; }
 
 .hirudo-details { margin-top: 20px; display: flex; width: fit-content; }
 
+/* Explicit single-visit promotion, using the existing natural green palette. */
+.spa-special-sale { position: relative; padding-top: 92px; }
+.spa-promo-badge { position: absolute; left: clamp(22px, 3vw, 40px); top: 22px; display: flex; align-items: center; gap: 14px; background: #d4eacb; color: #234d32; border: 1px solid #b9d5ae; border-radius: 12px; padding: 10px 18px; }
+.spa-promo-percent { font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.spa-promo-badge span { font-size: 15px; font-weight: 500; }
+.spa-special-price del { font-size: 23px; color: var(--muted); text-decoration-thickness: 1px; }
+.spa-special-price strong { font-size: clamp(36px, 4vw, 48px); color: #234d32; }
+.spa-special-copy > p.spa-special-saving { color: #315f3d; font-weight: 500; margin: -8px 0 22px; }
+.service-regular-price { color: var(--muted); font-size: 16px; font-weight: 400; }
+.catalog-sale-price { display: block; font-weight: 600; color: #315f3d; }
+@media (max-width: 760px) { .spa-special-sale { padding-top: 92px; } .spa-special-price { gap: 8px 14px; } .spa-special-price > span { flex-basis: 100%; } }
+
